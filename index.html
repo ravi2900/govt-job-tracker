@@ -1,0 +1,2507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govt Job Tracker — India</title>
+<style>
+:root{
+  --navy:#1b2f5e; --navy2:#27437f; --ink:#12161d; --muted:#5f6875; --faint:#8a93a2;
+  --line:#e4e8f0; --line2:#eef1f7; --bg:#f6f7fb; --card:#fff; --accent:#2b5bd7;
+  --red:#c0281c; --amber:#b26a06; --green:#0d7a42; --violet:#6a3aa5; --shadow:0 1px 2px rgba(18,24,38,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+.hdr{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 0 0}
+.hdr-in{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.hdr h1{font-size:21px;letter-spacing:-.2px}
+.hdr .sub{margin:5px 0 0;font-size:12.5px;color:#c2d0ea}
+.hdr .sub b{color:#fff;font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;padding:9px 13px;
+  border:1px solid transparent;background:#fff;color:var(--navy)}
+.btn:hover{background:#eaeffa}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.block{width:100%;margin-top:10px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:inherit;font-size:13.5px;font-weight:600;color:#cfdcf3;background:transparent;border:0;
+  border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab.on{color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,.1)}
+.tab .n{display:inline-block;margin-left:6px;font-size:11px;background:rgba(255,255,255,.18);
+  padding:1px 6px;border-radius:999px;vertical-align:1px}
+.tab.on .n{background:#fff;color:var(--navy)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.stat .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat .v{font-size:21px;font-weight:700;letter-spacing:-.4px;margin-top:3px}
+.stat .n{font-size:11.5px;color:var(--faint)}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;margin:16px auto 36px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.filters{position:sticky;top:12px;overflow:hidden}
+.fsum{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.fsum::-webkit-details-marker{display:none}
+.fsum::after{content:"\25BE";font-size:11px;color:var(--faint)}
+.filters[open] .fsum{border-bottom:1px solid var(--line2)}
+.filters[open] .fsum::after{content:"\25B4"}
+.fbody{padding:14px}
+.fg{margin-bottom:13px}
+.fg > label,.flabel{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+input[type=search],input[type=url],input[type=file],select{font:inherit;font-size:13.5px;width:100%;
+  padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #cddbf8;outline-offset:1px;border-color:#b6c8ee}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  background:#fbfcfe;color:#39424f;cursor:pointer}
+.chip:hover{border-color:#c3d2ea}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.checks{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.chk{display:flex;gap:7px;align-items:center;font-size:13px;color:#39424f;cursor:pointer}
+details.mini{border-top:1px solid var(--line2);padding-top:9px;margin-top:10px}
+details.mini summary{font-size:12px;font-weight:700;color:var(--navy);cursor:pointer}
+.small{font-size:12px;color:var(--muted);line-height:1.55}
+.msg{margin:8px 0 0;word-break:break-word}
+
+/* ---------- results ---------- */
+.resbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.resbar .count{font-size:13px;font-weight:700;color:var(--navy)}
+.resbar .right{display:flex;gap:10px;align-items:center}
+.sortsel{font-size:12.5px;padding:7px 9px;width:auto;border-radius:9px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid #ccd6e8;border-radius:var(--radius);
+  padding:13px 15px;box-shadow:var(--shadow);transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 4px 14px rgba(18,24,38,.09);transform:translateY(-1px)}
+.card.d3{border-left-color:#d3382a}
+.card.d7{border-left-color:#e29411}
+.card.closed{opacity:.6;border-left-color:#9aa4b4}
+.card.up{border-left-color:#7c5cd6;background:linear-gradient(180deg,#fdfcff,#fff)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.org{font-size:11.5px;font-weight:700;color:var(--navy);letter-spacing:.01em}
+.card h3{font-size:14.8px;font-weight:600;margin:3px 0 0;line-height:1.35}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;
+  background:#eef2f9;color:#3b4a63;border:1px solid #dde4f0;text-transform:uppercase;letter-spacing:.03em;vertical-align:1px}
+.badge.new{background:#e7f6ec;color:#0d7a42;border-color:#c2e6cf}
+.badge.warn{background:#fdf3e6;color:#8a5306;border-color:#f6e2c3}
+.badge.up{background:#f1ebfd;color:#5b34a8;border-color:#ddd0f7}
+.dl{text-align:right;flex:0 0 auto;min-width:92px}
+.dl .big{display:block;font-size:14px;font-weight:700}
+.dl .dd{display:block;font-size:11.5px;color:var(--faint);margin-top:1px}
+.dl .dd.soon{color:var(--red);font-weight:700}
+.dl .dd.soonish{color:var(--amber);font-weight:700}
+.dl .dd.up{color:#5b34a8;font-weight:600;line-height:1.35;display:block}
+.dl-up{max-width:215px}
+.meta{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:9px;font-size:12.5px;color:#3c4654}
+.meta b{font-weight:700;color:var(--faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin-right:5px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:9px;
+  border-top:1px dashed var(--line2);flex-wrap:wrap}
+.links{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;align-items:center}
+a.src{font-weight:600}
+.status{width:auto;min-width:150px;font-size:12.5px;padding:7px 9px;border-radius:9px;font-weight:600}
+.status[data-s="Saved"]{color:var(--violet);border-color:#d9c9ee;background:#f8f3fe}
+.status[data-s="Applied"]{color:var(--accent);border-color:#c3d7f9;background:#f2f6fe}
+.status[data-s="Interview"]{color:var(--amber);border-color:#f6e2c3;background:#fdf7ee}
+.status[data-s="Offer"]{color:var(--green);border-color:#bfe3cd;background:#f1faf4}
+.status[data-s="Rejected"]{color:var(--red);border-color:#f3c9c4;background:#fdf4f3}
+.status[data-s="Skipped"]{color:var(--muted);background:#f3f5f9}
+.minesum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.minesum .pill{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 11px;
+  font-size:12.5px;box-shadow:var(--shadow)}
+.minesum .pill b{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.minesum .pill.alert{border-color:#f0cdc7;background:#fdf5f4}
+.stage{margin:9px 0 0;font-size:12px;padding:7px 9px;border-radius:9px;background:#f6f7fb;border:1px dashed var(--line);color:#39424f}
+.stage b{color:var(--navy)}
+.empty{text-align:center;color:var(--muted);padding:44px 12px;background:var(--card);border:1px dashed var(--line);
+  border-radius:var(--radius);font-size:14px}
+
+/* footer */
+.footwrap{border-top:1px solid var(--line);background:#fff;padding:16px 0 34px;font-size:12px;color:var(--muted);line-height:1.65}
+.footwrap p{margin:0 0 6px}
+.footwrap b{color:#39424f}
+.cover{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0 4px;padding:0;list-style:none}
+.cover li{background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:7px 9px;font-size:11.5px}
+.cover b{display:block;color:#39424f;font-size:11.5px;margin-bottom:1px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--navy);color:#fff;
+  padding:10px 15px;border-radius:11px;font-size:13px;box-shadow:0 10px 26px rgba(12,20,40,.28);z-index:60;max-width:92vw}
+
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr}
+  .filters{position:static}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 12px}
+  .hdr h1{font-size:18.5px}
+  .stat .v{font-size:18px}
+  .card{padding:12px}
+  .top{flex-direction:column;gap:5px}
+  .dl{display:flex;gap:8px;align-items:baseline;text-align:left}
+  .dl .big,.dl .dd{display:inline}
+  .status{width:100%;min-width:0}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <div class="hdr-in">
+      <div>
+        <h1>Govt Job Tracker — India</h1>
+        <p class="sub" id="subline"></p>
+      </div>
+      <div class="acts">
+        <button class="btn" id="refreshBtn">&#8635; Refresh</button>
+        <button class="btn ghost" id="exportBtn">Export tracker</button>
+        <label class="btn ghost" style="cursor:pointer;margin:0">Import tracker
+          <input type="file" id="importFile" accept=".csv" hidden>
+        </label>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<section class="wrap stats" id="stats"></section>
+
+<main class="wrap layout">
+  <details class="panel filters" id="filterBox" open>
+    <summary class="fsum">Search &amp; filters</summary>
+    <div class="fbody">
+      <div class="fg">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Board, post, state&hellip;" autocomplete="off">
+      </div>
+      <div class="fg"><span class="flabel">Sector</span><div class="chips" id="sectorChips"></div></div>
+      <div class="fg"><span class="flabel">Degree / eligibility</span><div class="chips" id="qualChips"></div></div>
+      <div class="fg"><label for="exp">Experience</label><select id="exp"></select></div>
+      <div class="fg"><label for="loc">Location</label><select id="loc"></select></div>
+      <div class="fg"><label for="status">My status</label><select id="status"></select></div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="hideClosed" checked> Hide closed notices</label>
+        <label class="chk"><input type="checkbox" id="hideRestricted"> Hide restricted-eligibility posts</label>
+      </div>
+      <button class="btn dark block" id="resetBtn">Reset filters</button>
+      <details class="mini">
+        <summary>Sources checked for this build</summary>
+        <ul class="cover" id="coverList"></ul>
+      </details>
+      <details class="mini">
+        <summary>Update the data</summary>
+        <p class="small" style="margin:8px 0">On a hosted copy this page reloads <code>jobs.json</code> from the same folder each time you open or refresh it. Opened as a local file it uses the built-in snapshot.</p>
+        <input id="feedUrl" type="url" placeholder="https://&hellip;/jobs.json">
+        <button class="btn dark block" id="loadFeed">Load feed</button>
+        <p class="small msg" id="feedMsg"></p>
+      </details>
+    </div>
+  </details>
+
+  <section>
+    <div class="resbar">
+      <span class="count" id="resCount"></span>
+      <span class="right">
+        <select class="sortsel" id="sortSel" aria-label="Sort by">
+          <option value="date">Soonest deadline</option>
+          <option value="added">Newest added</option>
+          <option value="posts">Most posts</option>
+          <option value="org">Organisation A–Z</option>
+        </select>
+        <span class="small" id="refreshedAt"></span>
+      </span>
+    </div>
+    <div id="mineSummary" class="minesum" hidden></div>
+    <div id="cards" class="cards"></div>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+</main>
+
+<footer class="footwrap">
+  <div class="wrap">
+    <p><b>What this is.</b> Every government recruitment with an application window open on the snapshot date, plus the ones announced but not yet open, with apprenticeships and student internships left out. Rows marked "official" in the source column were read from the government notice or portal; the rest come from recruitment trackers and are re-checked on the official site before you rely on them.</p>
+    <p><b>No list is complete.</b> Notifications appear on dozens of separate boards, and a few only surface through a PDF on a district site. This build covers the boards listed under "Sources checked"; if a board you care about is missing, tell me and it goes in the next build.</p>
+    <p><b>Experience</b> is indicative: taken from the notice where it states a requirement, otherwise the level the post normally asks for.</p>
+    <p><b>Your tracking</b> is stored in this browser only, keyed by job id, so a rebuilt file keeps your marks. Export gives you a CSV; Import reads it back.</p>
+    <p id="stamp" style="margin-top:8px;color:var(--faint)"></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+
+<script>
+const DATA = {
+ "meta": {
+  "snapshot": "2026-12-23",
+  "checked": [
+   [
+    "UPSC",
+    "upsc.gov.in"
+   ],
+   [
+    "SSC",
+    "ssc.gov.in"
+   ],
+   [
+    "IBPS / RBI / IPPB",
+    "ibps.in, rbi.org.in"
+   ],
+   [
+    "BARC / DAE",
+    "barc.gov.in"
+   ],
+   [
+    "ISRO",
+    "isro.gov.in"
+   ],
+   [
+    "Railway Board / RRBs",
+    "rrb.indianrailways.gov.in"
+   ],
+   [
+    "State PSCs and boards",
+    "OPSC, WBPSC, UKSSSC, Kerala PSC, JKSSB, OSSC, Goa SSC, LSSSSB, CG Vyapam"
+   ],
+   [
+    "PSUs and banks",
+    "BHEL, BEL, NHPC, NLCIL, MFL, NHAI, BoB, BoM, IPPB, IBPS-hosted recruitments"
+   ],
+   [
+    "Defence and police",
+    "Indian Navy, Coast Guard, CRPF, BSF/CAPFs, UP and AP police boards"
+   ],
+   [
+    "Courts, universities, health",
+    "Kerala HC, J&K HC, Patna HC, IITs, NITs, IUST, BKNMU, AIIMS, PGIMER, TMC"
+   ],
+   [
+    "Aggregator trackers (cross-check only)",
+    "CCRH, BookOfExams, Beinsarkari, SarkariHawk, 9curry, IndGovtJobs"
+   ]
+  ],
+  "lastRun": "2026-12-23 08:19 UTC",
+  "autoAdded": 0,
+  "errors": []
+ },
+ "jobs": [
+  {
+   "id": "csir-mts",
+   "org": "CSIR",
+   "title": "Multi-Tasking Staff (MTS), R&A/02/2026",
+   "posts": 25,
+   "quals": [
+    "10th"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central research",
+   "last": "2026-12-23",
+   "site": "csir.res.in",
+   "source": "CCRH tracker",
+   "notes": "Closes today",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "opsc-imo",
+   "org": "OPSC (Odisha)",
+   "title": "Insurance Medical Officer",
+   "posts": 58,
+   "quals": [
+    "Medical"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Odisha",
+   "sector": "State govt",
+   "last": "2026-12-24",
+   "site": "opsc.gov.in",
+   "source": "Beinsarkari",
+   "notes": "Closes 5:00 PM",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "rbi-gradea",
+   "org": "Reserve Bank of India (RBISB)",
+   "title": "Officers Grade 'A' (DR) General, CSG cadre, PY 2026",
+   "posts": 40,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-24",
+   "site": "rbi.org.in",
+   "source": "RBI notice (official)",
+   "notes": "Closes 6:00 PM; CBT 18 Jan 2027",
+   "restricted": false,
+   "src": "https://ibpsreg.ibps.in/rbiocsgaug26/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "upsc-cds1-2027",
+   "org": "UPSC",
+   "title": "Combined Defence Services Examination (I), 2027",
+   "posts": 451,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2026-12-24",
+   "site": "upsc.gov.in",
+   "source": "UPSC exam notification (official)",
+   "notes": "UPSC's page lists 24 Dec 2026, 6:00 PM as the closing date (trackers had shown 22 Dec).",
+   "restricted": false,
+   "src": "https://www.upsc.gov.in/exam-notification/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "upsc-nda1-2027",
+   "org": "UPSC",
+   "title": "National Defence Academy & Naval Academy Examination (I), 2027",
+   "posts": 394,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "2026-12-24",
+   "site": "upsc.gov.in",
+   "source": "UPSC exam notification (official)",
+   "notes": "UPSC's page lists 24 Dec 2026, 6:00 PM as the closing date (trackers had shown 22 Dec).",
+   "restricted": false,
+   "src": "https://www.upsc.gov.in/exam-notification/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ippb-cyber",
+   "org": "IPPB",
+   "title": "Cyber Security Experts (contract)",
+   "posts": null,
+   "quals": [
+    "Engineering",
+    "Graduate"
+   ],
+   "exp": "2-5 yrs",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-25",
+   "site": "ippbonline.bank.in",
+   "source": "IBPS portal (official)",
+   "notes": "Closes 11:59 PM",
+   "restricted": false,
+   "src": "https://ibpsreg.ibps.in/ippbcsenov26/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "iust-ap",
+   "org": "Islamic University of Science & Technology, Kashmir",
+   "title": "Assistant Professor (various departments)",
+   "posts": null,
+   "quals": [
+    "Post Graduate",
+    "PhD"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Jammu & Kashmir",
+   "sector": "University & Research",
+   "last": "2026-12-25",
+   "site": "iust.ac.in",
+   "source": "University notice",
+   "notes": "Hardcopy deadline 1 Jan 2027",
+   "restricted": false,
+   "src": "https://www.iust.ac.in/Notifications/Jobs/261211201103.pdf",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "kea-pu",
+   "org": "KEA / Karnataka PU Dept",
+   "title": "Pre-University Lecturer (Kannada, English, History and more)",
+   "posts": 814,
+   "quals": [
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Karnataka",
+   "sector": "State govt",
+   "last": "2026-12-25",
+   "site": "kea.kar.nic.in",
+   "source": "BookOfExams",
+   "notes": "",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "uksssc-sipahi",
+   "org": "UKSSSC (Uttarakhand)",
+   "title": "Sipahi (Constable)",
+   "posts": 1684,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "Uttarakhand",
+   "sector": "State govt",
+   "last": "2026-12-25",
+   "site": "uksssc.uk.gov.in",
+   "source": "Beinsarkari",
+   "notes": "",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ap-police-constable",
+   "org": "AP SLPRB",
+   "title": "Police Constable (Civil + AR)",
+   "posts": 1156,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "Andhra Pradesh",
+   "sector": "State govt",
+   "last": "2026-12-26",
+   "site": "slprb.ap.gov.in",
+   "source": "SLPRB / AglaSem",
+   "notes": "Last date already extended; closes 5:00 PM",
+   "restricted": false,
+   "src": "https://news.aglasem.com/ap-police-recruitment-2026-last-date-december-16/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ap-police-si",
+   "org": "AP SLPRB",
+   "title": "Sub-Inspector",
+   "posts": 378,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Andhra Pradesh",
+   "sector": "State govt",
+   "last": "2026-12-26",
+   "site": "slprb.ap.gov.in",
+   "source": "SLPRB / AglaSem",
+   "notes": "Prelims now 28 Mar 2027",
+   "restricted": false,
+   "src": "https://news.aglasem.com/ap-police-recruitment-2026-last-date-december-16/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "kerala-hc-asst",
+   "org": "High Court of Kerala",
+   "title": "Assistant (Recruitment 16/2026)",
+   "posts": 59,
+   "quals": [
+    "Graduate",
+    "Law"
+   ],
+   "exp": "Fresher",
+   "location": "Kerala",
+   "sector": "Judiciary",
+   "last": "2026-12-26",
+   "site": "hckrecruitment.keralacourts.in",
+   "source": "High Court notice",
+   "notes": "Bachelor's with 50% or PG or Law degree",
+   "restricted": false,
+   "src": "https://officialsarkariresult.com/post/kerala-high-court-assistant-recruitment-2026-apply-online-for-59-posts-5818f1",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "nhpc-trainee",
+   "org": "NHPC / NHDC",
+   "title": "Trainee Engineer & Trainee Officer (Advt NH/TA/07/2026)",
+   "posts": 205,
+   "quals": [
+    "Engineering",
+    "Management/CA"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-26",
+   "site": "nhpcindia.com",
+   "source": "BookOfExams",
+   "notes": "Some trackers show 291 posts; check notice",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "tn-panchayat",
+   "org": "TN Rural Development Dept",
+   "title": "Panchayat Secretary",
+   "posts": 861,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Tamil Nadu",
+   "sector": "State govt",
+   "last": "2026-12-26",
+   "site": "-",
+   "source": "Beinsarkari",
+   "notes": "District-wise vacancies",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "icg-ac",
+   "org": "Indian Coast Guard",
+   "title": "Assistant Commandant (GD & Technical), 2028 batch",
+   "posts": 170,
+   "quals": [
+    "Graduate",
+    "Engineering"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "2026-12-27",
+   "site": "joinindiancoastguard.cdac.in",
+   "source": "CCRH tracker",
+   "notes": "Permanent & Short Service",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ossc-mlt",
+   "org": "OSSC (Odisha)",
+   "title": "Medical Laboratory Technician, District Cadre Group C",
+   "posts": 380,
+   "quals": [
+    "ITI/Diploma",
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Odisha",
+   "sector": "State govt",
+   "last": "2026-12-27",
+   "site": "ossc.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "wbpsc-lda",
+   "org": "WBPSC",
+   "title": "Livestock Development Assistant (Advt 23/2024)",
+   "posts": 270,
+   "quals": [
+    "12th",
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "West Bengal",
+   "sector": "State govt",
+   "last": "2026-12-27",
+   "site": "wbpsc.gov.in",
+   "source": "BookOfExams",
+   "notes": "",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "aiims-bbsr",
+   "org": "AIIMS Bhubaneswar",
+   "title": "Professor, Addl Professor, Associate & Assistant Professor",
+   "posts": 82,
+   "quals": [
+    "Medical",
+    "Post Graduate"
+   ],
+   "exp": "5+ yrs",
+   "location": "Odisha",
+   "sector": "Health",
+   "last": "2026-12-28",
+   "site": "aiimsbhubaneswar.nic.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "apcrda",
+   "org": "APCRDA (Amaravati)",
+   "title": "Technology Officer, Full Stack / Front-end / Data / AI-ML Engineers, QA-QC",
+   "posts": 10,
+   "quals": [
+    "Engineering"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Andhra Pradesh",
+   "sector": "State govt",
+   "last": "2026-12-28",
+   "site": "crda.ap.gov.in",
+   "source": "Official notice",
+   "notes": "Contract 1 yr, extendable to 3; Rs 50k-2.5L a month",
+   "restricted": false,
+   "src": "https://officialsarkariresult.com/post/apcrda-recruitment-2026-apply-online-for-10-full-stack-engineer-data-engineer-an-722170",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "bhel-trainee",
+   "org": "BHEL",
+   "title": "Engineer Trainee & Supervisor Trainee",
+   "posts": 415,
+   "quals": [
+    "Engineering",
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-28",
+   "site": "careers.bhel.in",
+   "source": "BookOfExams",
+   "notes": "",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "bob-ai",
+   "org": "Bank of Baroda",
+   "title": "AI Engineer & Specialist Officers (Advt 2026/21 & 22)",
+   "posts": 243,
+   "quals": [
+    "Engineering",
+    "Graduate"
+   ],
+   "exp": "0-2 yrs",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-28",
+   "site": "bankofbaroda.in",
+   "source": "BookOfExams",
+   "notes": "",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ossc-chsl",
+   "org": "OSSC (Odisha)",
+   "title": "CHSL level specialist posts",
+   "posts": 132,
+   "quals": [
+    "12th",
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Odisha",
+   "sector": "State govt",
+   "last": "2026-12-28",
+   "site": "ossc.gov.in",
+   "source": "Beinsarkari",
+   "notes": "",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "bel-sae",
+   "org": "BEL",
+   "title": "Senior Assistant Engineer",
+   "posts": 33,
+   "quals": [
+    "ITI/Diploma",
+    "Engineering"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Multiple states",
+   "sector": "PSU & Bank",
+   "last": "2026-12-29",
+   "site": "bel-india.in",
+   "source": "Beinsarkari",
+   "notes": "Bengaluru + site postings",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "bknmu",
+   "org": "BKNMU Junagadh (Gujarat)",
+   "title": "Associate & Assistant Professor (Advt 13/2026)",
+   "posts": 5,
+   "quals": [
+    "Post Graduate",
+    "PhD"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Gujarat",
+   "sector": "University & Research",
+   "last": "2026-12-29",
+   "site": "bknmu.edu.in",
+   "source": "RojgarDekho",
+   "notes": "Subject to state govt approval",
+   "restricted": false,
+   "src": "https://rojgardekho.in/research-jobs/bknmu-junagadh-associate-assistant-professor-recruitment-2026-advt-13",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "kerala-hc-sys",
+   "org": "High Court of Kerala",
+   "title": "System Assistant, District Judiciary (contract)",
+   "posts": 90,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Kerala",
+   "sector": "Judiciary",
+   "last": "2026-12-29",
+   "site": "hckrecruitment.keralacourts.in",
+   "source": "High Court corrigendum",
+   "notes": "Reopened 20-29 Dec for revised age limit",
+   "restricted": false,
+   "src": "https://www.adda247.com/exams/kerala/kerala-high-court-assistant-recruitment-2026/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "jkssb-je",
+   "org": "JKSSB",
+   "title": "Junior Engineer (Civil), Jal Shakti & PWD (Advt 11/2026)",
+   "posts": 458,
+   "quals": [
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "Jammu & Kashmir",
+   "sector": "State govt",
+   "last": "2026-12-29",
+   "site": "jkssb.nic.in",
+   "source": "BookOfExams",
+   "notes": "",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "wbpsc-vo",
+   "org": "WBPSC",
+   "title": "Veterinary Officer (Advt 07/2026)",
+   "posts": 237,
+   "quals": [
+    "Medical"
+   ],
+   "exp": "Fresher",
+   "location": "West Bengal",
+   "sector": "State govt",
+   "last": "2026-12-29",
+   "site": "wbpsc.gov.in",
+   "source": "BookOfExams",
+   "notes": "B.V.Sc required",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/closing-soon/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "jkhc-reader",
+   "org": "High Court of J&K and Ladakh",
+   "title": "Reader (Direct Quota, Gazetted)",
+   "posts": 10,
+   "quals": [
+    "Graduate",
+    "Law"
+   ],
+   "exp": "Fresher",
+   "location": "Jammu & Kashmir",
+   "sector": "Judiciary",
+   "last": "2026-12-30",
+   "site": "jkhighcourt.nic.in",
+   "source": "High Court advertisement 02/2026",
+   "notes": "J&K / Ladakh domicile required",
+   "restricted": false,
+   "src": "https://jkhighcourt.nic.in/upload/notices/Advertisement%20for%20tthe%20posts%20of%20Readers_07122026.pdf",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "iitmandi-ap",
+   "org": "IIT Mandi",
+   "title": "Assistant Professor (Mechanical, Civil, AI & Robotics, Computing)",
+   "posts": null,
+   "quals": [
+    "PhD",
+    "Post Graduate"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Himachal Pradesh",
+   "sector": "University & Research",
+   "last": "2026-12-30",
+   "site": "iitmandi.ac.in",
+   "source": "IIT Mandi careers",
+   "notes": "Several schools; rolling faculty window also open to 14 Jan",
+   "restricted": false,
+   "src": "https://iitmandi.ac.in/index.php/recruitments/teaching",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "kerala-psc-pp",
+   "org": "Kerala PSC",
+   "title": "Public Prosecutor & Assistant Professor",
+   "posts": 22,
+   "quals": [
+    "Law",
+    "Post Graduate"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Kerala",
+   "sector": "State govt",
+   "last": "2026-12-30",
+   "site": "keralapsc.gov.in",
+   "source": "Beinsarkari",
+   "notes": "Closes 11:59 PM",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "kerala-psc-fire",
+   "org": "Kerala PSC",
+   "title": "Fire & Rescue Officer (Driver), Beat Forest Officer (NCA), ITI trade posts",
+   "posts": 23,
+   "quals": [
+    "10th",
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "Kerala",
+   "sector": "State govt",
+   "last": "2026-12-30",
+   "site": "keralapsc.gov.in",
+   "source": "Beinsarkari",
+   "notes": "Several separate notifications",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "niepmd",
+   "org": "NIEPMD (Chennai)",
+   "title": "OT, Physiotherapy, Special Education, Speech Therapy, Administration",
+   "posts": 11,
+   "quals": [
+    "ITI/Diploma",
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Tamil Nadu",
+   "sector": "Health",
+   "last": "2026-12-30",
+   "site": "niepmd.nic.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "patna-hc",
+   "org": "Patna High Court",
+   "title": "Supervisor & Assistant (Digitization Cell)",
+   "posts": 2,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Bihar",
+   "sector": "Judiciary",
+   "last": "2026-12-30",
+   "site": "patnahighcourt.gov.in",
+   "source": "RojgarResultJob",
+   "notes": "Contractual; 21 days from 9 Dec notice",
+   "restricted": false,
+   "src": "https://rojgarresultjob.com/latest-jobs/patna-high-court-recruitment-2026/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "tn-dhs",
+   "org": "TN District Health Society",
+   "title": "District health posts",
+   "posts": 283,
+   "quals": [
+    "10th",
+    "12th",
+    "ITI/Diploma",
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Tamil Nadu",
+   "sector": "Health",
+   "last": "2026-12-30",
+   "site": "-",
+   "source": "Beinsarkari",
+   "notes": "Closes 5:00 PM",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "aiims-mangalagiri",
+   "org": "AIIMS Mangalagiri",
+   "title": "Faculty posts",
+   "posts": 26,
+   "quals": [
+    "Medical",
+    "Post Graduate"
+   ],
+   "exp": "5+ yrs",
+   "location": "Andhra Pradesh",
+   "sector": "Health",
+   "last": "2026-12-31",
+   "site": "-",
+   "source": "Beinsarkari",
+   "notes": "",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "bhel-medical",
+   "org": "BHEL",
+   "title": "General Duty Medical Officer (E1) & Senior Medical Officer (E2)",
+   "posts": 33,
+   "quals": [
+    "Medical"
+   ],
+   "exp": "2-5 yrs",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-31",
+   "site": "careers.bhel.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "biada-ao",
+   "org": "BIADA (Bihar)",
+   "title": "Area Officer and other contractual posts",
+   "posts": 92,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Bihar",
+   "sector": "State govt",
+   "last": "2026-12-31",
+   "site": "-",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "bom-scale2",
+   "org": "Bank of Maharashtra",
+   "title": "Generalist Officer (Scale II)",
+   "posts": 500,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "2-5 yrs",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2026-12-31",
+   "site": "bankofmaharashtra.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ibps-jr",
+   "org": "IBPS (CRNSSBL)",
+   "title": "Junior Officers (Clerical Grade)",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Maharashtra",
+   "sector": "PSU & Bank",
+   "last": "2026-12-31",
+   "site": "ibpsreg.ibps.in",
+   "source": "IBPS portal (official)",
+   "notes": "Fee Rs 1,000 + GST; closes 5:00 PM",
+   "restricted": false,
+   "src": "https://www.ibps.in/index.php/recruitment/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "iith-project",
+   "org": "IIT Hyderabad",
+   "title": "Project posts (Dec 2026)",
+   "posts": 5,
+   "quals": [
+    "Engineering",
+    "Post Graduate",
+    "PhD"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Telangana",
+   "sector": "University & Research",
+   "last": "2026-12-31",
+   "site": "iith.ac.in",
+   "source": "Beinsarkari",
+   "notes": "Some posts have a walk-in on 30 Dec",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ssc-steno",
+   "org": "SSC",
+   "title": "Stenographer Grade 'C' LDCE 2026",
+   "posts": 320,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Departmental",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2026-12-31",
+   "site": "ssc.gov.in",
+   "source": "SSC notice (official)",
+   "notes": "Departmental exam: only serving govt stenographers",
+   "restricted": true,
+   "src": "https://ssc.gov.in/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "sainik-bank",
+   "org": "Sainik Bank, Satara",
+   "title": "Junior Officers",
+   "posts": 43,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Maharashtra",
+   "sector": "PSU & Bank",
+   "last": "2026-12-31",
+   "site": "-",
+   "source": "Beinsarkari",
+   "notes": "",
+   "restricted": false,
+   "src": "https://beinsarkari.com/exam-calendar/government-jobs-last-date-this-week-22-31-december-2026",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "tmc-multi",
+   "org": "Tata Memorial Centre",
+   "title": "Multiskilled (Ward Boy) and Multiskilled (Ayah)",
+   "posts": 30,
+   "quals": [
+    "10th"
+   ],
+   "exp": "Fresher",
+   "location": "Maharashtra",
+   "sector": "Health",
+   "last": "2026-12-31",
+   "site": "tmc.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "uksssc-si",
+   "org": "UKSSSC (Uttarakhand)",
+   "title": "Sub Inspector (Civil/Intelligence), Platoon Commander, Fire Station Officer, Sub Excise Inspector",
+   "posts": 200,
+   "quals": [
+    "Graduate",
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "Uttarakhand",
+   "sector": "State govt",
+   "last": "2026-12-31",
+   "site": "uksssc.uk.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "upsc-alc",
+   "org": "UPSC",
+   "title": "Assistant Legislative Counsel Gr IV, Indian Legal Service (Advt 15/2026)",
+   "posts": 8,
+   "quals": [
+    "Law"
+   ],
+   "exp": "2-5 yrs",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2027-01-01",
+   "site": "upsc.gov.in",
+   "source": "UPSC advertisements (official)",
+   "notes": "",
+   "restricted": false,
+   "src": "https://www.upsc.gov.in/advertisements/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "goa-ssc-c",
+   "org": "Goa SSC",
+   "title": "Group C: MTS, Driver, Sailor and other posts",
+   "posts": 676,
+   "quals": [
+    "10th"
+   ],
+   "exp": "Fresher",
+   "location": "Goa",
+   "sector": "State govt",
+   "last": "2027-01-04",
+   "site": "gssc.goa.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "nlcil-nurse",
+   "org": "NLCIL",
+   "title": "Nurse, Nursing Assistant and paramedical posts (Advt 09/2026)",
+   "posts": 56,
+   "quals": [
+    "Nursing",
+    "ITI/Diploma",
+    "Graduate"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Tamil Nadu",
+   "sector": "PSU & Bank",
+   "last": "2027-01-04",
+   "site": "nlcindia.in",
+   "source": "CCRH tracker",
+   "notes": "Fixed term employment",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "up-police-si",
+   "org": "UP Police (UPPRPB)",
+   "title": "Sub Inspector (Civil Police) and equivalent",
+   "posts": 1668,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Uttar Pradesh",
+   "sector": "State govt",
+   "last": "2027-01-04",
+   "site": "uppbpb.gov.in",
+   "source": "SarkariHawk",
+   "notes": "",
+   "restricted": false,
+   "src": "https://sarkarihawk.com/vacancy/january-2027/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "goa-ssc-fso",
+   "org": "Goa SSC",
+   "title": "Food Safety Officer & Veterinary Assistant (Group C)",
+   "posts": 32,
+   "quals": [
+    "Graduate",
+    "Post Graduate",
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "Goa",
+   "sector": "State govt",
+   "last": "2027-01-05",
+   "site": "gssc.goa.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "upsc-cbi",
+   "org": "UPSC",
+   "title": "CBI (DSP) LDCE, 2027",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2027-01-05",
+   "site": "upsc.gov.in",
+   "source": "UPSC exam notification (official)",
+   "notes": "For serving police/central govt officers; exam 27 Feb 2027",
+   "restricted": true,
+   "src": "https://www.upsc.gov.in/exam-notification/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "alhw-je",
+   "org": "Andaman Lakshadweep Harbour Works",
+   "title": "Junior Engineer (Civil & Mechanical)",
+   "posts": 28,
+   "quals": [
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "Andaman & Nicobar",
+   "sector": "Central govt",
+   "last": "2027-01-07",
+   "site": "alhw.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "cg-ssb-se",
+   "org": "Chhattisgarh SSB (CG Vyapam)",
+   "title": "Sub Engineer (Civil, Electrical, Electrical/Mechanical)",
+   "posts": 215,
+   "quals": [
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "Chhattisgarh",
+   "sector": "State govt",
+   "last": "2027-01-08",
+   "site": "cgvyapam.cgstate.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ibps-nsc",
+   "org": "IBPS (NSC)",
+   "title": "Direct Recruitment of Various Posts (Advt RECTT/2/NSC/2026)",
+   "posts": null,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "Varies",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2027-01-08",
+   "site": "ibpsreg.ibps.in",
+   "source": "IBPS portal (official)",
+   "notes": "Post-wise eligibility in the notice",
+   "restricted": false,
+   "src": "https://ibpsreg.ibps.in/nseclnove26/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "rrc-er-sports",
+   "org": "RRC Eastern Railway",
+   "title": "Sports Quota recruitment 2026-27",
+   "posts": 60,
+   "quals": [
+    "12th",
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "West Bengal",
+   "sector": "Central govt",
+   "last": "2027-01-08",
+   "site": "-",
+   "source": "RRC ER notice",
+   "notes": "Sports achievement required; closes 6:00 PM",
+   "restricted": false,
+   "src": "https://www.barristery.in/2026/12/sarkari-jobs-january-2027-latest.html",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "tmc-paramed",
+   "org": "Tata Memorial Centre",
+   "title": "Medical Officer, Medical Physicist, Scientific Assistant, JE, Pharmacist, Technician",
+   "posts": 48,
+   "quals": [
+    "Medical",
+    "Post Graduate",
+    "Engineering",
+    "ITI/Diploma"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Maharashtra",
+   "sector": "Health",
+   "last": "2027-01-08",
+   "site": "tmc.gov.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "ippb-deputation",
+   "org": "IPPB",
+   "title": "Assistant Manager & Junior Associate (deputation)",
+   "posts": 285,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2027-01-10",
+   "site": "ippbonline.bank.in",
+   "source": "IPPB notice / Jagran Josh",
+   "notes": "Only serving govt & PSU employees",
+   "restricted": true,
+   "src": "https://www.jagranjosh.com/articles/ippb-recruitment-2026-notification-out-for-285-vacancies-check-eligibility-and-apply-online-here-1800020910-1",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "nit-ap-faculty",
+   "org": "NIT Andhra Pradesh",
+   "title": "Assistant Professor (Gr I & II), Associate Professor, Professor",
+   "posts": null,
+   "quals": [
+    "PhD",
+    "Post Graduate"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Andhra Pradesh",
+   "sector": "University & Research",
+   "last": "2027-01-10",
+   "site": "nitandhra.ac.in",
+   "source": "NIT AP advertisement",
+   "notes": "",
+   "restricted": false,
+   "src": "https://nitandhra.ac.in/main/Announcements/2026/NIT_Andhra_Regular_Faculty_Notification_2026_Final_10.12.2026.pdf",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "up-police-constable",
+   "org": "UP Police (UPPRPB)",
+   "title": "Constable Civil Police & Constable SSF (PRPB-B-18/2026)",
+   "posts": 2954,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "Uttar Pradesh",
+   "sector": "State govt",
+   "last": "2027-01-10",
+   "site": "uppbpb.gov.in",
+   "source": "UPPRPB notice / TOI",
+   "notes": "2,060 civil police + 894 SSF (men only); OTR mandatory",
+   "restricted": false,
+   "src": "https://news.aglasem.com/up-police-constable-recruitment-2026-2954-posts/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "navy-btech",
+   "org": "Indian Navy",
+   "title": "10+2 (B.Tech) Cadet Entry, Permanent Commission",
+   "posts": 60,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "2027-01-11",
+   "site": "joinindiannavy.gov.in",
+   "source": "CCRH tracker",
+   "notes": "PCM in 12th required",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "barc-oces",
+   "org": "BARC / DAE",
+   "title": "Scientific Officer through OCES-2027 & DGFS-2027",
+   "posts": null,
+   "quals": [
+    "Engineering",
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central research",
+   "last": "2027-01-12",
+   "site": "barc.gov.in",
+   "source": "BARC careers (official)",
+   "notes": "Training-school route to Group A officer",
+   "restricted": false,
+   "src": "https://www.barc.gov.in/careers/recruitment.html",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "barc-ddfs",
+   "org": "BARC / DAE",
+   "title": "DAE Doctoral Fellowship (DDFS) for PhD",
+   "posts": null,
+   "quals": [
+    "Engineering",
+    "Post Graduate",
+    "PhD"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central research",
+   "last": "2027-01-12",
+   "site": "barc.gov.in",
+   "source": "BARC careers (official)",
+   "notes": "PhD from July 2027",
+   "restricted": false,
+   "src": "https://www.barc.gov.in/careers/recruitment.html",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "mfl-supervisory",
+   "org": "Madras Fertilizers Ltd",
+   "title": "Supervisory cadre E1-E7 (Advt MFL-P&A/003-2026)",
+   "posts": 32,
+   "quals": [
+    "Engineering",
+    "Management/CA"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Tamil Nadu",
+   "sector": "PSU & Bank",
+   "last": "2027-01-12",
+   "site": "madrasfert.co.in",
+   "source": "IndGovtJobs",
+   "notes": "Forms opened 23 Dec 2026",
+   "restricted": false,
+   "src": "https://www.indgovtjobs.in/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "biada-gm",
+   "org": "BIADA (Bihar)",
+   "title": "General Manager & Deputy General Manager",
+   "posts": 14,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "5+ yrs",
+   "location": "Bihar",
+   "sector": "State govt",
+   "last": "2027-01-13",
+   "site": "-",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "csir-cbri-tech",
+   "org": "CSIR-CBRI (Roorkee)",
+   "title": "Technician (1), Group C",
+   "posts": 49,
+   "quals": [
+    "10th",
+    "12th",
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "Uttarakhand",
+   "sector": "Central research",
+   "last": "2027-01-14",
+   "site": "csir-cbri.res.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "iitmandi-rolling",
+   "org": "IIT Mandi",
+   "title": "Faculty positions (rolling advertisement)",
+   "posts": null,
+   "quals": [
+    "PhD"
+   ],
+   "exp": "2-5 yrs",
+   "location": "Himachal Pradesh",
+   "sector": "University & Research",
+   "last": "2027-01-14",
+   "site": "iitmandi.ac.in",
+   "source": "IIT Mandi careers",
+   "notes": "",
+   "restricted": false,
+   "src": "https://iitmandi.ac.in/index.php/recruitments/teaching",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "capf-si-ldce",
+   "org": "BSF / CAPFs",
+   "title": "Sub-Inspector (GD) LDCE 2026 - BSF, CRPF, ITBP, SSB",
+   "posts": 1167,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "2027-01-15",
+   "site": "bsf.mha.gov.in",
+   "source": "BSF corrigendum",
+   "notes": "Serving CAPF personnel only; extended from 31 Dec",
+   "restricted": true,
+   "src": "https://amaravatipatrika.in/article/capf-si-ldce-recruitment-2026-1167-posts-last-date-15-january-2027/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "nhai-cgm",
+   "org": "NHAI",
+   "title": "Chief General Manager (Technical)",
+   "posts": 10,
+   "quals": [
+    "Engineering"
+   ],
+   "exp": "5+ yrs",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2027-01-15",
+   "site": "nhai.gov.in",
+   "source": "NHAI notice",
+   "notes": "Promotion / deputation basis; closes 6:00 PM",
+   "restricted": true,
+   "src": "https://quicksarkari.com/nhai-cgm-recruitment-2026/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "kerala-pc-apb",
+   "org": "Kerala PSC",
+   "title": "Police Constable (Trainee), Armed Police Battalion (Cat 227/2026)",
+   "posts": null,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "Kerala",
+   "sector": "State govt",
+   "last": "2027-01-20",
+   "site": "keralapsc.gov.in",
+   "source": "Kerala PSC notification (official)",
+   "notes": "Anticipated vacancies, battalion-wise; male candidates",
+   "restricted": false,
+   "src": "https://www.keralapsc.gov.in/sites/default/files/2026-12/noti-227-26.pdf",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "lssssb",
+   "org": "LSSSSB (Ladakh)",
+   "title": "Graduate & above level posts, 40 categories (Advt LSSSSB/2026/01)",
+   "posts": 300,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Ladakh",
+   "sector": "State govt",
+   "last": "2027-01-22",
+   "site": "lssssb.ladakh.gov.in",
+   "source": "LSSSSB advertisement",
+   "notes": "Ladakh domicile required; closes 6:00 PM",
+   "restricted": false,
+   "src": "https://www.bookofexams.in/jobs/lssssb-graduate-level-recruitment-2026/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "nia",
+   "org": "NIA",
+   "title": "Assistant Sub-Inspector, Head Constable, Data Entry Operator",
+   "posts": 111,
+   "quals": [
+    "12th",
+    "Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2027-01-26",
+   "site": "nia.gov.in",
+   "source": "CCRH tracker",
+   "notes": "Deputation basis",
+   "restricted": true,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "crpf-paramed",
+   "org": "CRPF",
+   "title": "Paramedical Staff 2027",
+   "posts": 502,
+   "quals": [
+    "10th",
+    "12th",
+    "ITI/Diploma",
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "2027-01-30",
+   "site": "crpf.gov.in",
+   "source": "9curry",
+   "notes": "Notice posted 22 Dec 2026",
+   "restricted": false,
+   "src": "https://www.9curry.com/states/central-govt-jobs",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "pgimer",
+   "org": "PGIMER Chandigarh",
+   "title": "Group B & C: Pharmacist, DEO, Driver, Security Guard and others",
+   "posts": 47,
+   "quals": [
+    "10th",
+    "12th",
+    "ITI/Diploma",
+    "Graduate"
+   ],
+   "exp": "0-2 yrs",
+   "location": "Chandigarh",
+   "sector": "Health",
+   "last": "2027-01-30",
+   "site": "pgimer.edu.in",
+   "source": "CCRH tracker",
+   "notes": "",
+   "restricted": false,
+   "src": "https://ccrhonline.in/latest-notifications/",
+   "stage": "open",
+   "added": "2026-12-23",
+   "expected": ""
+  },
+  {
+   "id": "drdo-rac",
+   "org": "DRDO (RAC)",
+   "title": "Scientist 'C' / 'D' / 'E' - next lateral cycle",
+   "posts": null,
+   "quals": [
+    "Engineering",
+    "Post Graduate"
+   ],
+   "exp": "2-5 yrs",
+   "location": "All India",
+   "sector": "Central research",
+   "last": "",
+   "site": "rac.gov.in",
+   "source": "DRDO vacancies",
+   "notes": "RAC runs periodic lateral recruitment; the June 2026 cycle closed on 19 June 2026.",
+   "restricted": false,
+   "src": "https://drdo.gov.in/drdo/offerings/vacancies",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Cycles announced on the RAC portal"
+  },
+  {
+   "id": "ibps-po27",
+   "org": "IBPS",
+   "title": "Probationary Officer / Management Trainee (CRP PO/MT) 2027",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "",
+   "site": "ibps.in",
+   "source": "IBPS recruitment page",
+   "notes": "The 2026 cycle has closed. IBPS posts each new CRP cycle on its recruitment page first.",
+   "restricted": false,
+   "src": "https://www.ibps.in/index.php/recruitment/",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "2027 cycle - notification awaited"
+  },
+  {
+   "id": "isro-icrb",
+   "org": "ISRO (ICRB)",
+   "title": "Scientist/Engineer 'SC' - next centralised cycle",
+   "posts": null,
+   "quals": [
+    "Engineering",
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central research",
+   "last": "",
+   "site": "isro.gov.in",
+   "source": "ISRO current opportunities",
+   "notes": "The ICRB 03(EMC):2026 cycle closed on 16 September 2026; new cycles appear under Current Opportunities.",
+   "restricted": false,
+   "src": "https://www.isro.gov.in/ISRO_EN/CurrentOpportunities.html",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Cycles announced on the ISRO careers page"
+  },
+  {
+   "id": "army-agniveer27",
+   "org": "Indian Army",
+   "title": "Agniveer intake, recruiting year 2027-28",
+   "posts": null,
+   "quals": [
+    "10th",
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "",
+   "site": "joinindianarmy.nic.in",
+   "source": "Join Indian Army portal",
+   "notes": "The 2027 intake registered 13 February to 1 April 2026. The next cycle opens on the same portal with a ticker announcement.",
+   "restricted": false,
+   "src": "https://joinindianarmy.nic.in",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Registration expected around Feb 2027"
+  },
+  {
+   "id": "lic-aao",
+   "org": "LIC",
+   "title": "Assistant Administrative Officer (AAO), next batch",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "",
+   "site": "licindia.in",
+   "source": "Insurance recruitment tracker",
+   "notes": "No AAO notification on licindia.in yet; trackers expect the next batch in 2027 with 350-750 posts.",
+   "restricted": false,
+   "src": "https://testbook.com/news/upcoming-insurance-vacancy-jobs-2026-27/",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Notification awaited (expected 2027)"
+  },
+  {
+   "id": "lic-asst",
+   "org": "LIC",
+   "title": "Assistant / ADO / HFL Junior Assistant, next batch",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "",
+   "site": "licindia.in",
+   "source": "Insurance recruitment tracker",
+   "notes": "Trackers expect 500-2,000 posts in 2027; nothing published on the LIC site yet.",
+   "restricted": false,
+   "src": "https://testbook.com/news/upcoming-insurance-vacancy-jobs-2026-27/",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Notification awaited (expected 2027)"
+  },
+  {
+   "id": "niacl-ao",
+   "org": "NIACL (New India Assurance)",
+   "title": "Administrative Officer (Scale I)",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "",
+   "site": "newindia.co.in",
+   "source": "Insurance recruitment tracker",
+   "notes": "Trackers expect 300-550 posts. Check newindia.co.in recruitment page for the notice.",
+   "restricted": false,
+   "src": "https://testbook.com/news/upcoming-insurance-vacancy-jobs-2026-27/",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Notification awaited"
+  },
+  {
+   "id": "niacl-asst",
+   "org": "NIACL (New India Assurance)",
+   "title": "Assistant (Class III)",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "",
+   "site": "newindia.co.in",
+   "source": "Insurance recruitment tracker",
+   "notes": "Trackers expect 300-500 posts in the next cycle.",
+   "restricted": false,
+   "src": "https://testbook.com/news/upcoming-insurance-vacancy-jobs-2026-27/",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Notification awaited"
+  },
+  {
+   "id": "rrb-groupd",
+   "org": "RRB / Indian Railways",
+   "title": "Level-1 (Group D) - Pointsman, Track Maintainer, Assistant and 12 more categories",
+   "posts": 35600,
+   "quals": [
+    "10th",
+    "12th",
+    "ITI/Diploma"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "",
+   "site": "rrb.indianrailways.gov.in",
+   "source": "Railway Board letter E(MPP)/2026/20/8",
+   "notes": "Railway Board approved 35,600 vacancies in 15 categories; the Centralised Employment Notification has not been published, so there is no application window yet.",
+   "restricted": false,
+   "src": "https://rrb.indianrailways.gov.in",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Vacancies approved 18 Dec 2026, notification awaited"
+  },
+  {
+   "id": "ssc-cgl27",
+   "org": "SSC",
+   "title": "Combined Graduate Level Examination 2027",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "",
+   "site": "ssc.gov.in",
+   "source": "SSC examination calendar",
+   "notes": "The 2026 CGL window closed on 22 June 2026. SSC publishes next-cycle advertisement dates in its annual calendar; watch the notice board.",
+   "restricted": false,
+   "src": "https://ssc.gov.in/for-candidates/examination-calendar",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "2027 cycle - dates not announced"
+  },
+  {
+   "id": "ssc-chsl27",
+   "org": "SSC",
+   "title": "Combined Higher Secondary (10+2) Level Examination 2027",
+   "posts": null,
+   "quals": [
+    "12th"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "",
+   "site": "ssc.gov.in",
+   "source": "SSC examination calendar",
+   "notes": "The 2026 CHSL window ran 7 September to 7 October 2026. Next cycle dates come with the new calendar.",
+   "restricted": false,
+   "src": "https://ssc.gov.in/for-candidates/examination-calendar",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "2027 cycle - dates not announced"
+  },
+  {
+   "id": "upsc-cse27",
+   "org": "UPSC",
+   "title": "Civil Services Examination 2027",
+   "posts": null,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "",
+   "site": "upsc.gov.in",
+   "source": "UPSC examination notifications",
+   "notes": "UPSC publishes the CSE notification and calendar on its exam-notification page; confirm the exact date there, not on trackers.",
+   "restricted": false,
+   "src": "https://www.upsc.gov.in/exam-notification/",
+   "stage": "upcoming",
+   "added": "2026-12-23",
+   "expected": "Notification awaited - usually early in the year"
+  }
+ ]
+};
+const STATUSES = ["", "Saved", "Applied", "Interview", "Offer", "Rejected", "Skipped"];
+const LS_KEY = "gjt_status_v1";
+const BUILD = "v3.1";
+
+let JOBS = DATA.jobs.filter(j => j.stage === "upcoming" || j.last);
+let META = DATA.meta;
+const TODAY = (function () { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+
+/* ---------- storage ---------- */
+let memory = {};
+function loadStore() {
+  try { const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : {}; }
+  catch (e) { return Object.assign({}, memory); }
+}
+function saveStore(o) {
+  memory = o;
+  try { localStorage.setItem(LS_KEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+}
+let STATUS = loadStore();
+
+/* ---------- helpers ---------- */
+function pd(s) { const p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function daysLeft(s) { return Math.round((pd(s) - TODAY) / 86400000); }
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmt(s) { const d = pd(s); return d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); }
+function short(s) { const d = pd(s); return d.getDate() + " " + MON[d.getMonth()]; }
+function dayWord(n) {
+  if (n === 0) return "last day today";
+  if (n === 1) return "1 day left";
+  if (n > 1) return n + " days left";
+  if (n === -1) return "closed yesterday";
+  return "closed " + Math.abs(n) + " days ago";
+}
+function num(n) { return n == null ? "\u2014" : Number(n).toLocaleString("en-IN"); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+function uniq(a) { return Array.from(new Set(a)).sort((x, y) => String(x).localeCompare(String(y))); }
+
+const F = { q:"", sectors:new Set(), quals:new Set(), exp:"", loc:"", status:"", hideClosed:true, hideRestricted:false };
+let TAB = "open", SORT = "date";
+
+/* ---------- tabs ---------- */
+const TABS = [
+  { id:"open", label:"Open now" },
+  { id:"soon", label:"Closing soon" },
+  { id:"upcoming", label:"Upcoming" },
+  { id:"mine", label:"My tracker" },
+];
+function tabCounts() {
+  const open = JOBS.filter(j => j.stage === "open" && daysLeft(j.last) >= 0);
+  return {
+    open: open.length,
+    soon: open.filter(j => daysLeft(j.last) <= 7).length,
+    upcoming: JOBS.filter(j => j.stage === "upcoming").length,
+    mine: Object.keys(STATUS).filter(k => STATUS[k]).length,
+  };
+}
+function renderTabs() {
+  const c = tabCounts();
+  document.getElementById("tabs").innerHTML = TABS.map(t =>
+    '<button class="tab' + (TAB === t.id ? " on" : "") + '" data-tab="' + t.id + '">' + t.label +
+    '<span class="n">' + c[t.id] + "</span></button>").join("");
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { TAB = b.dataset.tab; render(); }));
+}
+
+/* ---------- filters ---------- */
+function buildControls() {
+  const sec = document.getElementById("sectorChips");
+  uniq(JOBS.map(j => j.sector)).forEach(s => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = s;
+    b.addEventListener("click", () => { b.classList.toggle("on"); toggle(F.sectors, s); render(); });
+    sec.appendChild(b);
+  });
+  const order = ["10th","12th","ITI/Diploma","Graduate","Post Graduate","Engineering","Medical","Nursing","Law","Management/CA","PhD"];
+  const present = uniq(JOBS.flatMap(j => j.quals));
+  const ql = document.getElementById("qualChips");
+  order.filter(o => present.includes(o)).forEach(q => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = q;
+    b.addEventListener("click", () => { b.classList.toggle("on"); toggle(F.quals, q); render(); });
+    ql.appendChild(b);
+  });
+  document.getElementById("exp").innerHTML = '<option value="">Any experience</option>' +
+    uniq(JOBS.map(j => j.exp)).map(e => '<option value="' + e + '">' + e + "</option>").join("");
+  document.getElementById("loc").innerHTML = '<option value="">Any location</option>' +
+    uniq(JOBS.map(j => j.location)).map(l => '<option value="' + l + '">' + l + "</option>").join("");
+  document.getElementById("status").innerHTML = '<option value="">Any status</option>' +
+    STATUSES.filter(Boolean).map(s => '<option value="' + s + '">' + s + "</option>").join("");
+
+  if (buildControls.wired) return;
+  buildControls.wired = true;
+  document.getElementById("q").addEventListener("input", e => { F.q = e.target.value.trim().toLowerCase(); render(); });
+  document.getElementById("exp").addEventListener("change", e => { F.exp = e.target.value; render(); });
+  document.getElementById("loc").addEventListener("change", e => { F.loc = e.target.value; render(); });
+  document.getElementById("status").addEventListener("change", e => { F.status = e.target.value; render(); });
+  document.getElementById("hideClosed").addEventListener("change", e => { F.hideClosed = e.target.checked; render(); });
+  document.getElementById("hideRestricted").addEventListener("change", e => { F.hideRestricted = e.target.checked; render(); });
+  document.getElementById("sortSel").addEventListener("change", e => { SORT = e.target.value; render(); });
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    F.q = ""; F.sectors.clear(); F.quals.clear(); F.exp = ""; F.loc = ""; F.status = "";
+    F.hideClosed = true; F.hideRestricted = false;
+    document.getElementById("q").value = "";
+    document.getElementById("exp").value = "";
+    document.getElementById("loc").value = "";
+    document.getElementById("status").value = "";
+    document.getElementById("hideClosed").checked = true;
+    document.getElementById("hideRestricted").checked = false;
+    document.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+    render();
+  });
+}
+function toggle(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
+
+/* ---------- filtering + sorting ---------- */
+function list() {
+  let out = JOBS.filter(j => {
+    if (TAB === "upcoming" && j.stage !== "upcoming") return false;
+    if (TAB !== "upcoming" && j.stage !== "open") return false;
+    if (TAB === "soon" && daysLeft(j.last) > 7) return false;
+    if (TAB === "mine" && !(STATUS[j.id] || "")) return false;
+    if (TAB !== "upcoming") {
+      if (TAB !== "mine" && F.hideClosed && daysLeft(j.last) < 0) return false;
+      if (F.hideRestricted && j.restricted) return false;
+    }
+    if (F.exp && j.exp !== F.exp) return false;
+    if (F.loc && j.location !== F.loc) return false;
+    if (F.status && (STATUS[j.id] || "") !== F.status) return false;
+    if (F.sectors.size && !F.sectors.has(j.sector)) return false;
+    if (F.quals.size && !j.quals.some(q => F.quals.has(q))) return false;
+    if (F.q) {
+      const hay = (j.org + " " + j.title + " " + j.location + " " + j.sector + " " + j.quals.join(" ") + " " + (j.expected || "")).toLowerCase();
+      if (!hay.includes(F.q)) return false;
+    }
+    return true;
+  });
+  const byDate = (a, b) => (a.last || "9999").localeCompare(b.last || "9999") || a.org.localeCompare(b.org);
+  if (SORT === "date") out.sort(byDate);
+  else if (SORT === "added") out.sort((a, b) => (b.added || "").localeCompare(a.added || "") || byDate(a, b));
+  else if (SORT === "posts") out.sort((a, b) => (b.posts || 0) - (a.posts || 0) || byDate(a, b));
+  else out.sort((a, b) => a.org.localeCompare(b.org) || byDate(a, b));
+  return out;
+}
+
+/* ---------- render ---------- */
+function render() {
+  renderTabs();
+  const rows = list();
+  const box = document.getElementById("cards");
+  box.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  rows.forEach(j => frag.appendChild(card(j)));
+  box.appendChild(frag);
+
+  const empty = document.getElementById("empty");
+  empty.hidden = rows.length > 0;
+  empty.textContent = TAB === "mine"
+    ? "Nothing tracked yet. Set a status on any notification and it shows up here."
+    : "No notifications match these filters.";
+
+  renderMine(rows);
+  document.getElementById("resCount").textContent =
+    rows.length + (rows.length === 1 ? " notification" : " notifications") + " · " +
+    TABS.filter(t => t.id === TAB)[0].label;
+  renderStats();
+}
+
+function renderMine(rows) {
+  const box = document.getElementById("mineSummary");
+  if (TAB !== "mine") { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  const counts = {};
+  const tracked = JOBS.filter(j => STATUS[j.id]);
+  tracked.forEach(j => { counts[STATUS[j.id]] = (counts[STATUS[j.id]] || 0) + 1; });
+  const live = tracked.filter(j => j.stage === "open" && daysLeft(j.last) >= 0);
+  live.sort((a, b) => a.last.localeCompare(b.last));
+  const next = live[0];
+  const pills = [
+    ["Tracking", tracked.length + " jobs"],
+    ["Applied", counts.Applied || 0],
+    ["Interview", counts.Interview || 0],
+    ["Offer", counts.Offer || 0],
+  ];
+  let html = pills.slice(0, 4).map(p => '<div class="pill"><b>' + p[0] + "</b>" + p[1] + "</div>").join("");
+  html += next
+    ? '<div class="pill alert"><b>Next deadline</b>' + esc(next.org) + " \u00b7 " + dayWord(daysLeft(next.last)) + "</div>"
+    : '<div class="pill"><b>Next deadline</b>nothing live</div>';
+  box.innerHTML = html;
+}
+
+function hasOlder() { return JOBS.some(j => j.added && j.added < META.snapshot); }
+function isNew(j) {
+  if (!hasOlder() || !j.added) return false;
+  return Math.round((TODAY - pd(j.added)) / 86400000) <= 2;
+}
+
+function card(j) {
+  const up = j.stage === "upcoming";
+  const d = up ? null : daysLeft(j.last);
+  const el = document.createElement("article");
+  el.className = "card" + (up ? " up" : d < 0 ? " closed" : d <= 3 ? " d3" : d <= 7 ? " d7" : "");
+  el.dataset.id = j.id;
+
+  const badge = (t, cls) => '<span class="badge ' + (cls || "") + '">' + t + "</span>";
+  const site = (j.site && j.site !== "-")
+    ? '<a href="https://' + j.site + '" target="_blank" rel="noopener">' + esc(j.site) + "</a>"
+    : '<span class="small">official site not listed</span>';
+  const src = (j.src && j.src.indexOf("http") === 0)
+    ? '<a class="src" href="' + esc(j.src) + '" target="_blank" rel="noopener">Source: ' + esc(j.source) + ' \u2197</a>'
+    : "";
+
+  const deadline = up
+    ? '<div class="dl dl-up"><span class="big">Not open</span>' +
+      '<span class="dd up">' + esc(j.expected) + "</span></div>"
+    : '<div class="dl"><span class="big">' + short(j.last) + '</span>' +
+      '<span class="dd ' + (d < 0 ? "" : d <= 3 ? "soon" : d <= 7 ? "soonish" : "") + '">' + dayWord(d) + "</span></div>";
+
+  el.innerHTML =
+    '<div class="top">' +
+      "<div>" +
+        '<div class="org">' + esc(j.org) + badge(j.sector) +
+          (up ? badge("not open yet", "up") : "") +
+          (isNew(j) ? badge("new", "new") : "") +
+          (j.restricted ? badge("restricted eligibility", "warn") : "") +
+        "</div>" +
+        "<h3>" + esc(j.title) + "</h3>" +
+      "</div>" + deadline +
+    "</div>" +
+    '<div class="meta">' +
+      "<span><b>Posts</b>" + (up && j.posts ? "~" + num(j.posts) : num(j.posts)) + "</span>" +
+      "<span><b>Degree</b>" + esc(j.quals.join(", ")) + "</span>" +
+      "<span><b>Experience</b>" + esc(j.exp) + "</span>" +
+      "<span><b>Location</b>" + esc(j.location) + "</span>" +
+      "<span><b>Added</b>" + fmt(j.added) + "</span>" +
+    "</div>" +
+    (j.notes ? '<p class="note">' + esc(j.notes) + "</p>" : "") +
+    (TAB === "mine" && !up && d < 0
+      ? '<p class="stage">Application window <b>closed ' + fmt(j.last) + '</b> \u00b7 your status: <b>' +
+        esc(STATUS[j.id] || "not set") + '</b> \u2014 keep watching the official site for admit card, exam date and result.</p>'
+      : "") +
+    '<div class="foot">' +
+      '<div class="links">' + site + src + "</div>" +
+      '<select class="status" data-id="' + j.id + '" aria-label="My status">' +
+        STATUSES.map(s => '<option value="' + s + '"' + ((STATUS[j.id] || "") === s ? " selected" : "") + ">" +
+          (s || "\u2014 Not tracked \u2014") + "</option>").join("") +
+      "</select>" +
+    "</div>";
+
+  const sel = el.querySelector("select.status");
+  sel.dataset.s = STATUS[j.id] || "";
+  sel.addEventListener("change", e => {
+    const v = e.target.value;
+    if (v) STATUS[j.id] = v; else delete STATUS[j.id];
+    e.target.dataset.s = v;
+    const ok = saveStore(STATUS);
+    renderStats(); renderTabs();
+    if (!ok) toast("Set, but this browser blocks saving for local files \u2014 use Export to keep it.");
+    if (TAB === "mine") render();
+  });
+  return el;
+}
+
+function renderStats() {
+  const open = JOBS.filter(j => j.stage === "open" && daysLeft(j.last) >= 0);
+  const posts = open.reduce((a, j) => a + (j.posts || 0), 0);
+  const soon = open.filter(j => daysLeft(j.last) <= 7).length;
+  const upc = JOBS.filter(j => j.stage === "upcoming").length;
+  const applied = Object.keys(STATUS).filter(k => STATUS[k] === "Applied").length;
+  const tracked = Object.keys(STATUS).filter(k => STATUS[k]).length;
+  document.getElementById("stats").innerHTML =
+    stat("Open notifications", open.length, num(posts) + " posts stated") +
+    stat("Closing in 7 days", soon, "apply a day early") +
+    stat("Upcoming / announced", upc, "no window open yet") +
+    stat("In my tracker", tracked, applied + " applied");
+  document.getElementById("subline").innerHTML =
+    "Snapshot <b>" + fmt(META.snapshot) + "</b> \u00b7 " + JOBS.filter(j => j.stage === "open").length +
+    " open + " + upc + " upcoming \u00b7 apprenticeships excluded";
+}
+function stat(k, v, n) {
+  return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div></div>";
+}
+
+/* ---------- actions ---------- */
+let tTimer = null;
+function toast(m) {
+  const t = document.getElementById("toast");
+  t.textContent = m; t.hidden = false;
+  clearTimeout(tTimer); tTimer = setTimeout(() => { t.hidden = true; }, 4500);
+}
+function stamp() {
+  document.getElementById("refreshedAt").textContent =
+    "Updated " + new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+}
+function refresh() {
+  STATUS = loadStore();
+  fetchFeed(true);
+  render();
+  stamp();
+  toast("Recalculated for today. Snapshot data stays " + fmt(META.snapshot) + ".");
+}
+function exportCsv() {
+  const rows = [["Organisation","Post","Stage","Last date","Days left","Status","Official site","Source URL"]];
+  JOBS.forEach(j => rows.push([j.org, j.title, j.stage, j.last, j.last ? daysLeft(j.last) : "",
+    STATUS[j.id] || "", j.site, j.src]));
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  dl("\ufeff" + csv, "govt-job-tracker.csv");
+  toast("Exported " + Object.keys(STATUS).filter(k => STATUS[k]).length + " tracked rows.");
+}
+function dl(text, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function importCsv(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    const lines = String(fr.result).split(/\r?\n/).filter(Boolean);
+    const head = lines.shift() || "";
+    if (!/status/i.test(head)) { toast("That CSV has no Status column."); return; }
+    let n = 0;
+    const key = j => (j.org + "|" + j.title).toLowerCase();
+    const index = {};
+    JOBS.forEach(j => { index[key(j)] = j.id; });
+    lines.forEach(line => {
+      const cells = line.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || [];
+      const clean = cells.map(c => c.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"').trim());
+      if (clean.length < 6) return;
+      const id = index[(clean[0] + "|" + clean[1]).toLowerCase()];
+      const st = clean[5];
+      if (id && st && STATUSES.includes(st)) { STATUS[id] = st; n++; }
+    });
+    saveStore(STATUS); render();
+    toast(n ? "Imported " + n + " tracked rows." : "No rows matched this build.");
+  };
+  fr.readAsText(file);
+}
+function fetchFeed(silent) {
+  if (silent && location.protocol === "file:") return;   // a local file has no sibling jobs.json to read
+  const url = silent ? "jobs.json" : document.getElementById("feedUrl").value.trim();
+  if (!url) { document.getElementById("feedMsg").textContent = "Paste a JSON feed URL first."; return; }
+  fetch(url, { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(d => {
+      const js = Array.isArray(d) ? d : d && d.jobs;
+      if (!Array.isArray(js) || !js.length) throw new Error("no jobs array in that file");
+      JOBS = js.filter(j => j.stage === "upcoming" || j.last);
+      if (d.meta) META = d.meta;
+      buildChips();
+      render();
+      if (!silent) { document.getElementById("feedMsg").textContent = "Loaded " + js.length + " rows."; toast("Feed loaded."); }
+    })
+    .catch(e => { if (!silent) document.getElementById("feedMsg").textContent = "Could not load: " + e.message; });
+}
+function buildChips() {
+  document.getElementById("sectorChips").innerHTML = "";
+  document.getElementById("qualChips").innerHTML = "";
+  buildControls();
+  renderCover();
+}
+function renderCover() {
+  document.getElementById("coverList").innerHTML = (META.checked || [])
+    .map(c => "<li><b>" + esc(c[0]) + "</b>" + esc(c[1]) + "</li>").join("");
+}
+
+document.getElementById("refreshBtn").addEventListener("click", refresh);
+document.getElementById("exportBtn").addEventListener("click", exportCsv);
+document.getElementById("importFile").addEventListener("change", e => { if (e.target.files[0]) importCsv(e.target.files[0]); });
+document.getElementById("loadFeed").addEventListener("click", () => fetchFeed(false));
+
+buildControls();
+renderCover();
+render();
+stamp();
+document.getElementById("filterBox").open = window.innerWidth > 920;
+document.getElementById("stamp").textContent =
+  "Build " + BUILD + " \u00b7 snapshot " + fmt(META.snapshot) + " \u00b7 " + JOBS.length + " rows";
+fetchFeed(true);
+</script>
+</body>
+</html>

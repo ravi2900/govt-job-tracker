@@ -1,0 +1,39 @@
+name: Refresh job data
+
+on:
+  schedule:
+    # every 15 minutes; GitHub's floor is 5 and even that runs late under load
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scrape the watched boards
+        run: python refresh.py jobs.json
+
+      - name: Commit if the data changed
+        run: |
+          if git diff --quiet -- jobs.json; then
+            echo "No change this run."
+            exit 0
+          fi
+          git config user.name "job-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.json
+          git commit -m "chore: refresh job data $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
