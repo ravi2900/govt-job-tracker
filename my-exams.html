@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Exams — Govt Job Tracker</title>
+<style>
+:root{--navy:#1b2f5e;--blue:#2b5bd7;--ink:#12161d;--muted:#657080;--line:#e4e8f0;--bg:#f6f7fb;--card:#fff;--green:#0d7a42;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,#1b2f5e,#27437f);color:white;padding:18px max(16px,calc((100% - 1120px)/2))}
+header h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:#d3def2;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{border:1px solid #d8deea;border-radius:9px;padding:8px 12px;text-decoration:none;font:600 13px inherit;cursor:pointer}
+nav a{color:white;border-color:#8193b8}nav a.active{background:white;color:var(--navy)}
+main{max-width:1120px;margin:20px auto;padding:0 16px 40px}.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;font:600 13px inherit}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:white;color:var(--navy)}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.danger{color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:16px;align-items:start}.panel,.exam{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 1px 2px #1018280d}
+.panel{padding:16px;position:sticky;top:12px}.panel h2{font-size:16px;margin:0 0 12px}.field{margin-bottom:11px}.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #d8deea;border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;background:white;color:var(--ink)}textarea{min-height:65px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hint{font-size:11.5px;color:var(--muted);margin:8px 0 0}.list{display:flex;flex-direction:column;gap:10px}.exam{padding:14px 15px}.examhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.exam h3{font-size:15px;margin:0}.date{white-space:nowrap;font-weight:700;font-size:13px;color:var(--navy)}.meta{font-size:12px;color:var(--muted);margin-top:5px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12.5px}.links a{color:var(--blue)}.notes{font-size:12.5px;margin:9px 0 0;white-space:pre-wrap}.examfoot{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}.examfoot button{font-size:12px;padding:5px 9px}.empty{background:white;border:1px dashed var(--line);border-radius:12px;padding:38px 15px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b2f5e;color:white;padding:10px 15px;border-radius:9px;display:none;max-width:90vw}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.panel{position:static}.examhead{flex-direction:column;gap:3px}}
+</style>
+</head>
+<body>
+<header><h1>My Exams</h1><p>Your personal application and examination timeline. Records stay in this browser unless you export a backup.</p>
+<nav><a href="./">Government vacancies</a><a class="active" href="./my-exams.html">My Exams</a></nav></header>
+<main>
+<div class="toolbar"><div class="tabs" id="tabs"></div><div class="actions"><button class="btn" id="exportBtn">Export backup</button><label class="btn" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json,.json" hidden></div></div>
+<div class="grid">
+<section class="panel"><h2 id="formTitle">Add an exam</h2>
+<form id="examForm">
+<input type="hidden" id="recordId">
+<div class="field"><label for="name">Exam / recruitment name *</label><input id="name" required maxlength="180" placeholder="e.g. SSC Junior Engineer"></div>
+<div class="row"><div class="field"><label for="date">Exam date</label><input id="date" type="date"></div><div class="field"><label for="category">Category *</label><select id="category"><option>Upcoming</option><option>Completed</option><option>Not selected</option><option>Not appeared</option></select></div></div>
+<div class="field"><label for="status">Stage / result (optional)</label><input id="status" maxlength="120" placeholder="e.g. Admit card released; result awaited"></div>
+<div class="field"><label for="admit">Admit-card link</label><input id="admit" type="url" placeholder="https://…"></div>
+<div class="field"><label for="advertisement">Advertisement / notification link</label><input id="advertisement" type="url" placeholder="https://…"></div>
+<div class="field"><label for="scorecard">Scorecard / result link</label><input id="scorecard" type="url" placeholder="https://…"></div>
+<div class="field"><label for="notes">Notes</label><textarea id="notes" placeholder="Application details, next steps, reminders…"></textarea></div>
+<div class="actions"><button class="btn primary" type="submit" id="saveBtn">Save exam</button><button class="btn" type="button" id="cancelBtn" hidden>Cancel edit</button></div>
+<p class="hint">Dates sort earliest first. Exams without a date appear after dated exams. “Not selected” and “Not appeared” are kept in the archive, separate from active tracking.</p>
+</form></section>
+<section><div id="summary" class="meta" style="margin:2px 0 10px"></div><div class="list" id="examList"></div></section>
+</div></main><div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+const DB_NAME="gjt_personal_exams", STORE="exams", VERSION=1;
+const categories=["Upcoming","Completed","Not selected","Not appeared"];
+let db, active="Upcoming", records=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const validUrl=s=>{try{const u=new URL(s);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}};
+function toast(s){const t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function openDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const st=d.createObjectStore(STORE,{keyPath:"id"});st.createIndex("category","category")}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function all(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
+function put(item){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(item);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function remove(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function refresh(){return all().then(x=>{records=x;render()})}
+function sorted(items){return items.sort((a,b)=>(a.date||"9999-12-31").localeCompare(b.date||"9999-12-31")||a.name.localeCompare(b.name))}
+function renderTabs(){const counts=Object.fromEntries(categories.map(c=>[c,records.filter(r=>r.category===c).length]));$("tabs").innerHTML=categories.map(c=>'<button class="tab '+(active===c?'active':'')+'" data-cat="'+c+'">'+c+' ('+counts[c]+')</button>').join("");$("tabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.cat;render()}))}
+function render(){renderTabs();const items=sorted(records.filter(r=>r.category===active));$("summary").textContent=items.length+" "+(items.length===1?"exam":"exams")+" · "+(active==="Upcoming"?"ordered by exam date":active==="Not selected"||active==="Not appeared"?"archived; excluded from active tracking":"exam completed");$("examList").innerHTML=items.length?items.map(r=>{const links=[["Admit card",r.admit],["Advertisement",r.advertisement],["Scorecard / result",r.scorecard]].filter(x=>x[1]&&validUrl(x[1])).map(x=>'<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+x[0]+' ↗</a>').join("");return '<article class="exam"><div class="examhead"><h3>'+esc(r.name)+'</h3><span class="date">'+(r.date?new Date(r.date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"Date not announced")+'</span></div>'+(r.status?'<div class="meta">'+esc(r.status)+'</div>':"")+(links?'<div class="links">'+links+'</div>':"")+(r.notes?'<p class="notes">'+esc(r.notes)+'</p>':"")+'<div class="examfoot"><button class="btn" data-edit="'+esc(r.id)+'">Edit</button><button class="btn danger" data-delete="'+esc(r.id)+'">Delete</button></div></article>'}).join(""):'<div class="empty">No exams here yet. Add an exam using the form.</div>';$("examList").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>edit(b.dataset.edit)));$("examList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>del(b.dataset.delete)))}
+function reset(){ $("examForm").reset();$("recordId").value="";$("formTitle").textContent="Add an exam";$("saveBtn").textContent="Save exam";$("cancelBtn").hidden=true}
+function edit(id){const r=records.find(x=>x.id===id);if(!r)return;$("recordId").value=r.id;$("name").value=r.name;$("date").value=r.date||"";$("category").value=r.category;$("status").value=r.status||"";$("admit").value=r.admit||"";$("advertisement").value=r.advertisement||"";$("scorecard").value=r.scorecard||"";$("notes").value=r.notes||"";$("formTitle").textContent="Edit exam";$("saveBtn").textContent="Update exam";$("cancelBtn").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
+async function del(id){const r=records.find(x=>x.id===id);if(!r||!confirm('Delete "'+r.name+'"? This cannot be undone unless you have a backup.'))return;await remove(id);await refresh();toast("Exam deleted.")}
+$("examForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("recordId").value||("exam-"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)));const item={id,name:$("name").value.trim(),date:$("date").value,category:$("category").value,status:$("status").value.trim(),admit:$("admit").value.trim(),advertisement:$("advertisement").value.trim(),scorecard:$("scorecard").value.trim(),notes:$("notes").value.trim(),updatedAt:new Date().toISOString()};if(!item.name)return;for(const k of ["admit","advertisement","scorecard"]){if(item[k]&&!validUrl(item[k])){alert("Please enter a valid http or https URL for "+k+".");return}}await put(item);reset();await refresh();toast("Exam saved in this browser.")});
+$("cancelBtn").addEventListener("click",reset);
+$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({format:"gjt-exams-backup",version:1,exportedAt:new Date().toISOString(),exams:records},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-exams-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup exported.")});
+$("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=="gjt-exams-backup"||!Array.isArray(data.exams))throw Error("This is not a supported exam backup.");let n=0;for(const r of data.exams){if(!r||typeof r.name!=="string"||!categories.includes(r.category))continue;const item={id:String(r.id||("import-"+Date.now()+"-"+n)),name:r.name.slice(0,180),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:"",category:r.category,status:String(r.status||""),admit:validUrl(r.admit)?r.admit:"",advertisement:validUrl(r.advertisement)?r.advertisement:"",scorecard:validUrl(r.scorecard)?r.scorecard:"",notes:String(r.notes||""),updatedAt:new Date().toISOString()};await put(item);n++}await refresh();toast("Imported/updated "+n+" records.")}catch(err){alert(err.message||"Could not import backup.")}finally{e.target.value=""}});
+(async()=>{if(!("indexedDB" in window)){alert("This browser does not support IndexedDB. Please use a modern browser.");return}db=await openDb();await refresh()})().catch(e=>{console.error(e);alert("Could not open the local exam database.")});
+})();
+</script></body></html>
