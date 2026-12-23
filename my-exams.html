@@ -113,4 +113,47 @@ $("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=="gjt-exams-backup"||!Array.isArray(data.exams))throw Error("This is not a supported exam backup.");let n=0;for(const r of data.exams){if(!r||typeof r.name!=="string"||!categories.includes(r.category))continue;const item={id:String(r.id||("import-"+Date.now()+"-"+n)),name:r.name.slice(0,180),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:"",category:r.category,status:String(r.status||""),admit:validUrl(r.admit)?r.admit:"",advertisement:validUrl(r.advertisement)?r.advertisement:"",scorecard:validUrl(r.scorecard)?r.scorecard:"",notes:String(r.notes||""),updatedAt:new Date().toISOString()};await put(item);n++}await refresh();toast("Imported/updated "+n+" records.")}catch(err){alert(err.message||"Could not import backup.")}finally{e.target.value=""}});
 (async()=>{if(!("indexedDB" in window)){alert("This browser does not support IndexedDB. Please use a modern browser.");return}db=await openDb();const migrated=await seedFirstRun();await refresh();if(migrated)toast("Imported "+seedRecords.length+" exams from your latest tracker history.")})().catch(e=>{console.error(e);alert("Could not open the local exam database.")});
 })();
-</script></body></html>
+</script>
+<script>
+/* ---- read-only bridge: the vacancies tracker's marks, shown here ---- */
+(function(){
+  var host=document.querySelector("main"), dash=document.getElementById("dashboard");
+  if(!host||!dash) return;
+  var sec=document.createElement("section");
+  sec.className="panel"; sec.id="trackedJobsPanel"; sec.style.marginTop="16px";
+  sec.innerHTML='<h2 style="font-size:14px;margin:0 0 9px">Jobs you marked in the vacancies tracker</h2>'+
+                '<div id="trackedJobsBody" class="meta">Loading\u2026</div>';
+  host.appendChild(sec);
+  var sync=function(){ sec.hidden = dash.hidden; };
+  new MutationObserver(sync).observe(dash,{attributes:true,attributeFilter:["hidden"]});
+  sync();
+  var esc=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})};
+  var marks={};
+  try{ marks=JSON.parse(localStorage.getItem("gjt_status_v1")||"{}"); }catch(e){ marks={}; }
+  var body=document.getElementById("trackedJobsBody");
+  var ids=Object.keys(marks).filter(function(k){return marks[k]});
+  if(!ids.length){
+    body.textContent="Nothing marked yet. In the vacancies tracker, set a status (Saved, Applied, Interview\u2026) on any card and it appears here.";
+    return;
+  }
+  fetch("jobs.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(d){
+      var jobs=(d.jobs||[]).filter(function(j){return marks[j.id]});
+      if(!jobs.length){ body.textContent="Your marks point at vacancies that are no longer in the data file."; return; }
+      var today=new Date(); today.setHours(0,0,0,0);
+      var dl=function(s){ return s? Math.round((new Date(s+"T00:00:00")-today)/86400000) : null; };
+      jobs.sort(function(a,b){ return (a.last||"9999").localeCompare(b.last||"9999"); });
+      body.innerHTML=jobs.map(function(j){
+        var n=dl(j.last);
+        var when=j.last? new Date(j.last+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}) : "date TBA";
+        var left = n===null? "" : n<0? " \u00b7 closed "+Math.abs(n)+"d ago" : n===0? " \u00b7 last day today" : " \u00b7 "+n+"d left";
+        return '<div class="dashrow"><span><strong>'+esc(marks[j.id])+'</strong> \u2014 '+esc(j.org)+' \u00b7 '+esc(j.title)+
+               '</span><span class="dashdate">'+esc(when)+esc(left)+'</span></div>';
+      }).join("")+'<p class="hint">These marks live in the vacancies page\u2019s browser storage; this panel only reads them, and the dates come from the latest jobs.json.</p>';
+    })
+    .catch(function(e){
+      body.textContent="Could not load jobs.json ("+e.message+"). Open the hosted site to see your tracked jobs.";
+    });
+})();
+</script>
+</body></html>

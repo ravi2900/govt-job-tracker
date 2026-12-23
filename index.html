@@ -48,7 +48,13 @@ a:hover{text-decoration:underline}
 
 /* ---------- stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px auto 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+  box-shadow:var(--shadow);display:block;width:100%;text-align:left;font:inherit;color:inherit;
+  text-decoration:none;cursor:pointer;transition:box-shadow .15s,transform .15s}
+button.stat{appearance:none}
+.stat:hover{box-shadow:0 4px 14px rgba(18,24,38,.09);transform:translateY(-1px)}
+.stat:focus-visible{outline:3px solid #8ba8ff;outline-offset:2px}
+.tabs a.tab{text-decoration:none;display:inline-flex;align-items:center}
 .stat .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .stat .v{font-size:21px;font-weight:700;letter-spacing:-.4px;margin-top:3px}
 .stat .n{font-size:11.5px;color:var(--faint)}
@@ -171,8 +177,8 @@ a.src{font-weight:600}
         <p class="sub" id="subline"></p>
       </div>
       <div class="acts">
-        <a class="btn ghost" href="./my-exams.html">My Exams</a>
         <button class="btn" id="refreshBtn">&#8635; Refresh</button>
+        <a class="btn ghost" href="./my-exams.html" style="text-decoration:none">My Exams</a>
         <button class="btn ghost" id="exportBtn">Export tracker</button>
         <label class="btn ghost" style="cursor:pointer;margin:0">Import tracker
           <input type="file" id="importFile" accept=".csv" hidden>
@@ -2126,7 +2132,7 @@ const DATA = {
 };
 const STATUSES = ["", "Saved", "Applied", "Interview", "Offer", "Rejected", "Skipped"];
 const LS_KEY = "gjt_status_v1";
-const BUILD = "v3.1";
+const BUILD = "v3.2";
 
 let JOBS = DATA.jobs.filter(j => j.stage === "upcoming" || j.last);
 let META = DATA.meta;
@@ -2171,7 +2177,7 @@ const TABS = [
   { id:"open", label:"Open now" },
   { id:"soon", label:"Closing soon" },
   { id:"upcoming", label:"Upcoming" },
-  { id:"mine", label:"My tracker" },
+  { id:"exams", label:"My Exams", href:"./my-exams.html" },
 ];
 function tabCounts() {
   const open = JOBS.filter(j => j.stage === "open" && daysLeft(j.last) >= 0);
@@ -2179,15 +2185,16 @@ function tabCounts() {
     open: open.length,
     soon: open.filter(j => daysLeft(j.last) <= 7).length,
     upcoming: JOBS.filter(j => j.stage === "upcoming").length,
-    mine: Object.keys(STATUS).filter(k => STATUS[k]).length,
   };
 }
 function renderTabs() {
   const c = tabCounts();
   document.getElementById("tabs").innerHTML = TABS.map(t =>
-    '<button class="tab' + (TAB === t.id ? " on" : "") + '" data-tab="' + t.id + '">' + t.label +
-    '<span class="n">' + c[t.id] + "</span></button>").join("");
-  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { TAB = b.dataset.tab; render(); }));
+    t.href
+      ? '<a class="tab" href="' + t.href + '">' + t.label + '<span class="n">\u2197</span></a>'
+      : '<button class="tab' + (TAB === t.id ? " on" : "") + '" data-tab="' + t.id + '">' + t.label +
+        '<span class="n">' + c[t.id] + "</span></button>").join("");
+  document.querySelectorAll("button.tab").forEach(b => b.addEventListener("click", () => { TAB = b.dataset.tab; render(); }));
 }
 
 /* ---------- filters ---------- */
@@ -2288,7 +2295,7 @@ function render() {
   renderMine(rows);
   document.getElementById("resCount").textContent =
     rows.length + (rows.length === 1 ? " notification" : " notifications") + " · " +
-    TABS.filter(t => t.id === TAB)[0].label;
+    (TABS.find(t => t.id === TAB) || { label: "" }).label;
   renderStats();
 }
 
@@ -2392,19 +2399,67 @@ function renderStats() {
   const posts = open.reduce((a, j) => a + (j.posts || 0), 0);
   const soon = open.filter(j => daysLeft(j.last) <= 7).length;
   const upc = JOBS.filter(j => j.stage === "upcoming").length;
-  const applied = Object.keys(STATUS).filter(k => STATUS[k] === "Applied").length;
-  const tracked = Object.keys(STATUS).filter(k => STATUS[k]).length;
   document.getElementById("stats").innerHTML =
-    stat("Open notifications", open.length, num(posts) + " posts stated") +
-    stat("Closing in 7 days", soon, "apply a day early") +
-    stat("Upcoming / announced", upc, "no window open yet") +
-    stat("In my tracker", tracked, applied + " applied");
+    stat("Open notifications", open.length, num(posts) + " posts stated", "open") +
+    stat("Closing in 7 days", soon, "apply a day early", "soon") +
+    stat("Upcoming / announced", upc, "no window open yet", "upcoming") +
+    stat("My exams", "\u2014", "your application timeline", null, "./my-exams.html");
+  loadExamCount();
   document.getElementById("subline").innerHTML =
     "Snapshot <b>" + fmt(META.snapshot) + "</b> \u00b7 " + JOBS.filter(j => j.stage === "open").length +
     " open + " + upc + " upcoming \u00b7 apprenticeships excluded";
 }
-function stat(k, v, n) {
-  return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div></div>";
+function stat(k, v, n, go, href) {
+  const inner = '<div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + n + "</div>";
+  if (href) return '<a class="stat" href="' + href + '">' + inner + "</a>";
+  return '<button class="stat" type="button" data-go="' + go + '">' + inner + "</button>";
+}
+
+/* count the exam records, without ever creating the database from this page */
+function loadExamCount() {
+  try {
+    if (!("indexedDB" in window) || !indexedDB.databases) return;
+    indexedDB.databases().then(list => {
+      if (!list.some(d => d.name === "gjt_personal_exams")) return;
+      const req = indexedDB.open("gjt_personal_exams");
+      req.onupgradeneeded = () => { try { req.transaction.abort(); } catch (e) {} };
+      req.onsuccess = () => {
+        const db = req.result;
+        try {
+          if (!db.objectStoreNames.contains("exams")) { db.close(); return; }
+          const q = db.transaction("exams").objectStore("exams").count();
+          q.onsuccess = () => {
+            const card = document.querySelector('#stats a.stat');
+            if (card) {
+              const v = card.querySelector(".v"), n = card.querySelector(".n");
+              if (v) v.textContent = q.result;
+              if (n) n.textContent = q.result === 1 ? "record in your tracker" : "records in your tracker";
+            }
+            db.close();
+          };
+          q.onerror = () => db.close();
+        } catch (e) { db.close(); }
+      };
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+/* a stat card jumps to its tab and clears filters, so the list matches the number clicked */
+function wireStatCards() {
+  document.getElementById("stats").addEventListener("click", e => {
+    const b = e.target.closest("button.stat[data-go]");
+    if (!b) return;
+    TAB = b.dataset.go;
+    F.q = ""; F.exp = ""; F.loc = ""; F.status = "";
+    F.sectors.clear(); F.quals.clear();
+    document.getElementById("q").value = "";
+    document.getElementById("exp").value = "";
+    document.getElementById("loc").value = "";
+    document.getElementById("status").value = "";
+    document.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+    render();
+    document.getElementById("cards").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 /* ---------- actions ---------- */
@@ -2496,6 +2551,7 @@ document.getElementById("importFile").addEventListener("change", e => { if (e.ta
 document.getElementById("loadFeed").addEventListener("click", () => fetchFeed(false));
 
 buildControls();
+wireStatCards();
 renderCover();
 render();
 stamp();
