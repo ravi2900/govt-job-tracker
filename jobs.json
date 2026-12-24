@@ -45,9 +45,13 @@
    [
     "Aggregator trackers (cross-check only)",
     "CCRH, BookOfExams, Beinsarkari, SarkariHawk, 9curry, IndGovtJobs"
+   ],
+   [
+    "Financial regulators and statutory bodies",
+    "SEBI, IRDAI, PFRDA, IFSCA, NHB, SIDBI, EXIM Bank, CCI, TRAI"
    ]
   ],
-  "lastRun": "2026-12-24 06:09 UTC",
+  "lastRun": "2026-12-24 06:25 UTC",
   "autoAdded": 0,
   "errors": []
  },
@@ -1870,6 +1874,117 @@
    "stage": "upcoming",
    "added": "2026-12-23",
    "expected": "Notification awaited - usually early in the year"
+  },
+  {
+   "id": "sebi-grade-a-2026",
+   "org": "SEBI",
+   "title": "Officer Grade A (Assistant Manager) 2026 - General, Legal, IT, Research, Official Language, Engineering (Electrical) and Engineering (Civil) streams",
+   "posts": 184,
+   "quals": [
+    "Graduate",
+    "Engineering",
+    "Law",
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Regulator",
+   "last": "",
+   "site": "sebi.gov.in",
+   "source": "SEBI careers",
+   "restricted": false,
+   "src": "https://www.sebi.gov.in/sebiweb/other/careerdetail.jsp?careerId=448",
+   "stage": "upcoming",
+   "notes": "Advance intimation dated 23.12.2026. Detailed advertisement and online application link expected 29 January 2027 (tentative); last date to apply not yet announced. Age limit 30 years as on 31.12.2026.",
+   "expected": "Detailed advertisement and apply link on 29 Jan 2027 (tentative)",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "cci-2026",
+   "org": "CCI",
+   "title": "Director (Economics), Joint Director (FA), Deputy Director (Economics & FA), Assistant Director (CS), Principal Private Secretary, Office Manager",
+   "posts": 12,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "New Delhi & Kolkata",
+   "sector": "Regulator",
+   "last": "2026-12-24",
+   "site": "cci.gov.in",
+   "source": "CCI memorandum",
+   "restricted": true,
+   "src": "https://www.cci.gov.in/",
+   "stage": "open",
+   "notes": "Deputation posts, 3-year tenure, memo A-12011/1/2026-HR. Offline application must reach by 5:00 PM. Age up to 56.",
+   "expected": "",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "trai-ol-consultant-2026",
+   "org": "TRAI",
+   "title": "Consultant (Official Language) - Hindi Translator",
+   "posts": 1,
+   "quals": [
+    "Post Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "New Delhi",
+   "sector": "Regulator",
+   "last": "2026-12-24",
+   "site": "vacancies.trai.gov.in",
+   "source": "TRAI vacancy circular",
+   "restricted": true,
+   "src": "https://vacancies.trai.gov.in/",
+   "stage": "open",
+   "notes": "Vacancy circular C-09/2026-27 dated 04.12.2026. Retired Government servants only; age up to 64; one-year tenure extendable.",
+   "expected": "",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "nhb-gm-it-2026",
+   "org": "NHB",
+   "title": "General Manager (IT) and Assistant General Manager (HR) - on deputation",
+   "posts": null,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "Departmental",
+   "location": "New Delhi",
+   "sector": "Regulator",
+   "last": "",
+   "site": "nhb.org.in",
+   "source": "NHB opportunities",
+   "restricted": true,
+   "src": "https://www.nhb.org.in/oppurtunitiesnhb/",
+   "stage": "upcoming",
+   "notes": "Advertised 18.12.2026 on the Opportunities@NHB page. Last date is not stated on the notice.",
+   "expected": "Last date not stated on the NHB notice of 18 Dec 2026",
+   "added": "2026-12-24"
+  },
+  {
+   "id": "ifsca-consultants-2026",
+   "org": "IFSCA",
+   "title": "Senior Consultant, Consultant Grade-I and Young Professional",
+   "posts": null,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "Varies",
+   "location": "GIFT City, Gandhinagar",
+   "sector": "Regulator",
+   "last": "",
+   "site": "ifsca.gov.in",
+   "source": "IFSCA careers",
+   "restricted": false,
+   "src": "https://ifsca.gov.in/Career/Index?MId=2-DsiKaFzcA%3D",
+   "stage": "upcoming",
+   "notes": "Advertisement posted 23.12.2026 on the IFSCA careers page. Contractual engagement; last date not yet published.",
+   "expected": "Last date not yet published",
+   "added": "2026-12-24"
   }
  ]
 }
