@@ -167,6 +167,7 @@ a.src{font-weight:600}
 }
 
 /* ---- job info page ---- */
+[hidden]{display:none !important}
 .card{cursor:pointer}
 .card .status, .card a{cursor:auto}
 .jobinfo{max-width:900px;margin:0 auto;background:var(--card);border:1px solid var(--line);
@@ -2154,7 +2155,7 @@ const DATA = {
 };
 const STATUSES = ["", "Saved", "Applied", "Interview", "Offer", "Rejected", "Skipped"];
 const LS_KEY = "gjt_status_v1";
-const BUILD = "v3.3";
+const BUILD = "v3.4";
 
 let JOBS = DATA.jobs.filter(j => j.stage === "upcoming" || j.last);
 let META = DATA.meta;
@@ -2632,10 +2633,10 @@ function routeJob(){
   const j = m ? JOBS.find(x => x.id === decodeURIComponent(m[1])) : null;
   const main = document.querySelector("main.layout"), stats = document.getElementById("stats");
   if (j){
-    stats.hidden = true; main.hidden = true; jobinfo.hidden = false;
+    stats.style.display = "none"; main.style.display = "none"; jobinfo.hidden = false;
     renderJobInfo(j); window.scrollTo(0, 0);
   } else {
-    stats.hidden = false; main.hidden = false; jobinfo.hidden = true;
+    stats.style.display = ""; main.style.display = ""; jobinfo.hidden = true;
   }
 }
 window.addEventListener("hashchange", routeJob);
