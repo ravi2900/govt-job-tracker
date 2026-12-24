@@ -1343,11 +1343,11 @@
    "location": "All India",
    "sector": "Central research",
    "last": "2027-01-12",
-   "site": "barc.gov.in",
+   "site": "barcocesexam.in",
    "source": "BARC careers (official)",
-   "notes": "Training-school route to Group A officer",
+   "notes": "Official: online application 15.12.2026 to 12.01.2027 on barcocesexam.in; correction window 22-27 Jan 2027; online exam 13-14 March 2027. Group A post of the Government of India, recruited through the one-year OCES training at BARC Training Schools. No fixed vacancy count is published.",
    "restricted": false,
-   "src": "https://www.barc.gov.in/careers/recruitment.html",
+   "src": "https://www.barcocesexam.in/",
    "stage": "open",
    "added": "2026-12-23",
    "expected": ""
@@ -2069,28 +2069,6 @@
    "notes": "DATES CONFLICT - trackers report the window as 29.12.2026 to 12.01.2027, IANS reports 26.12.2026 to 20.01.2027. The earlier date is shown; confirm on careers.ntpc.co.in. Age limit 29.",
    "restricted": false,
    "src": "https://careers.ntpc.co.in/",
-   "stage": "open",
-   "added": "2026-12-24",
-   "expected": ""
-  },
-  {
-   "id": "barc-dae",
-   "org": "BARC / DAE",
-   "title": "Scientific Officer (Group A) through OCES/DGFS-2027",
-   "posts": null,
-   "quals": [
-    "Engineering",
-    "Post Graduate"
-   ],
-   "exp": "Fresher",
-   "location": "All India",
-   "sector": "Central research",
-   "last": "2027-01-12",
-   "site": "barcocesexam.in",
-   "source": "BARC careers (official)",
-   "notes": "Official: last date for online application 12.01.2027; portal opened 15.12.2026. Online exam 13-14 March 2027. No fixed vacancy count is published. Group A post of the Government of India.",
-   "restricted": false,
-   "src": "https://www.barcocesexam.in/",
    "stage": "open",
    "added": "2026-12-24",
    "expected": ""
