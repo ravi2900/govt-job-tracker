@@ -51,7 +51,7 @@
     "SEBI, IRDAI, PFRDA, IFSCA, NHB, SIDBI, EXIM Bank, CCI, TRAI"
    ]
   ],
-  "lastRun": "2026-12-24 06:25 UTC",
+  "lastRun": "2026-12-24 07:05 UTC",
   "autoAdded": 0,
   "errors": []
  },
@@ -1954,14 +1954,14 @@
    "exp": "Departmental",
    "location": "New Delhi",
    "sector": "Regulator",
-   "last": "",
+   "last": "2027-02-02",
    "site": "nhb.org.in",
    "source": "NHB opportunities",
    "restricted": true,
    "src": "https://www.nhb.org.in/oppurtunitiesnhb/",
-   "stage": "upcoming",
-   "notes": "Advertised 18.12.2026 on the Opportunities@NHB page. Last date is not stated on the notice.",
-   "expected": "Last date not stated on the NHB notice of 18 Dec 2026",
+   "stage": "open",
+   "notes": "Advertised 18.12.2026. Last date 02.02.2027 per recruitment trackers - the NHB notice itself does not print it, so confirm on the Opportunities@NHB page.",
+   "expected": "",
    "added": "2026-12-24"
   },
   {
@@ -1985,6 +1985,180 @@
    "notes": "Advertisement posted 23.12.2026 on the IFSCA careers page. Contractual engagement; last date not yet published.",
    "expected": "Last date not yet published",
    "added": "2026-12-24"
+  },
+  {
+   "id": "uiic",
+   "org": "UIIC",
+   "title": "Assistant (Clerical Cadre) - Advt. HO:HRM:REC:ASST:1:2026",
+   "posts": 400,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India (state-wise vacancies)",
+   "sector": "PSU & Bank",
+   "last": "2027-01-14",
+   "site": "uiic.co.in",
+   "source": "UIIC notification",
+   "notes": "Notification dated 24.12.2026; online application opens 26.12.2026 and closes 14.01.2027. Prelims 20.02.2027 (tentative). Apply for one State/UT only. Age 21-30.",
+   "restricted": false,
+   "src": "https://uiic.co.in/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "oicl",
+   "org": "OICL",
+   "title": "Administrative Officer (Scale I) - 200 Generalist + 396 Specialist",
+   "posts": 596,
+   "quals": [
+    "Graduate",
+    "Law",
+    "Engineering"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2027-01-12",
+   "site": "orientalinsurance.org.in",
+   "source": "OICL short notice",
+   "notes": "Short notice dated 23.12.2026. Detailed advertisement and apply link on 29.12.2026 (6:30 PM); applications 29.12.2026 to 12.01.2027. Prelims 25.01.2027, Mains 07.03.2027 (tentative).",
+   "restricted": false,
+   "src": "https://orientalinsurance.org.in/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "pspcl",
+   "org": "PSPCL",
+   "title": "Clerk - Advt. CRA 319/2026",
+   "posts": 450,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "Punjab",
+   "sector": "PSU & Bank",
+   "last": "2027-01-18",
+   "site": "pspcl.in",
+   "source": "PSPCL recruitment page",
+   "notes": "Notification dated 23.12.2026; registration 29.12.2026 to 18.01.2027, fee payment up to 23.01.2027. 439 new + 11 backlog posts. Age 18-37.",
+   "restricted": false,
+   "src": "https://www.pspcl.in/recruitment/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "ntpc",
+   "org": "NTPC",
+   "title": "Assistant Officer (Corporate Communication) - Advt. 20/26",
+   "posts": 20,
+   "quals": [
+    "Graduate",
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "PSU & Bank",
+   "last": "2027-01-12",
+   "site": "careers.ntpc.co.in",
+   "source": "NTPC careers",
+   "notes": "DATES CONFLICT - trackers report the window as 29.12.2026 to 12.01.2027, IANS reports 26.12.2026 to 20.01.2027. The earlier date is shown; confirm on careers.ntpc.co.in. Age limit 29.",
+   "restricted": false,
+   "src": "https://careers.ntpc.co.in/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "barc-dae",
+   "org": "BARC / DAE",
+   "title": "Scientific Officer (Group A) through OCES/DGFS-2027",
+   "posts": null,
+   "quals": [
+    "Engineering",
+    "Post Graduate"
+   ],
+   "exp": "Fresher",
+   "location": "All India",
+   "sector": "Central research",
+   "last": "2027-01-12",
+   "site": "barcocesexam.in",
+   "source": "BARC careers (official)",
+   "notes": "Official: last date for online application 12.01.2027; portal opened 15.12.2026. Online exam 13-14 March 2027. No fixed vacancy count is published. Group A post of the Government of India.",
+   "restricted": false,
+   "src": "https://www.barcocesexam.in/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "capf-bsf-itbp-ssb",
+   "org": "CAPF (BSF / ITBP / SSB)",
+   "title": "Assistant Commandant (General Duty) - LDCE 2026",
+   "posts": 81,
+   "quals": [
+    "Graduate"
+   ],
+   "exp": "In-service only",
+   "location": "All India",
+   "sector": "Defence & Police",
+   "last": "2027-01-27",
+   "site": "recruitment.ssb.gov.in",
+   "source": "SSB recruitment portal (official)",
+   "notes": "Official portal: opening 23.12.2026, closing 27.01.2027. Departmental exam - not open to the public. BSF 58, ITBP 5, SSB 18, CRPF 0. Offline, through Force Headquarters.",
+   "restricted": true,
+   "src": "https://recruitment.ssb.gov.in/advertisementsUrl",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "directorate-of-enforcement",
+   "org": "Directorate of Enforcement",
+   "title": "Legal Consultant (short-term contract) - 124 posts",
+   "posts": 124,
+   "quals": [
+    "Law"
+   ],
+   "exp": "Experienced (3+ yrs)",
+   "location": "All India",
+   "sector": "Central govt",
+   "last": "2027-01-20",
+   "site": "enforcementdirectorate.gov.in",
+   "source": "ED notice (official PDF)",
+   "notes": "Notice dated 21.12.2026: apply by email and Google Form within 30 days of publication - about 20.01.2027, the notice does not print a fixed date. Consolidated fee Rs.80,000/month. Age limit 35.",
+   "restricted": false,
+   "src": "https://enforcementdirectorate.gov.in/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
+  },
+  {
+   "id": "iit-delhi",
+   "org": "IIT Delhi",
+   "title": "Non-Academic Group A, B & C posts (25 cadres) - Advt. Rectt./03/2026(DR)",
+   "posts": 200,
+   "quals": [
+    "Graduate",
+    "Post Graduate",
+    "Engineering"
+   ],
+   "exp": "Mixed (post-wise)",
+   "location": "New Delhi",
+   "sector": "University & Research",
+   "last": "2027-01-22",
+   "site": "home.iitd.ac.in",
+   "source": "IIT Delhi jobs page (official)",
+   "notes": "Official: portal live 23.12.2026 (10:00) to 22.01.2027 (23:55). 200 posts across 25 titles - Technical Assistant 70, Administrative Assistant 39, Junior Technical Officer 26. Group A 17, B 53, C 130. Fee Rs.1,500 (Rs.750 SC/ST/PwBD/women/ESM).",
+   "restricted": false,
+   "src": "https://home.iitd.ac.in/jobs-iitd/",
+   "stage": "open",
+   "added": "2026-12-24",
+   "expected": ""
   }
  ]
 }
