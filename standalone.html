@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govt Job Tracker — India | Build 26 December 2026, 07:06 IST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1216; --bg2:#141a21; --panel:#171c22; --panel2:#1e252d; --line:#2a333d;
+  --txt:#e8edf2; --mut:#93a1b1; --accent:#5aa9f8; --accent2:#7ee0b8;
+  --chip:#243040;
+  --b-new-bg:#1d3b2a; --b-new-bd:#2f6b4a; --b-new-tx:#8ff0b5;
+  --b-ext-bg:#3a2f16; --b-ext-bd:#6d5518; --b-ext-tx:#ffcf7a;
+  --b-cat-bg:#1c2a3b; --b-cat-bd:#2b4159; --b-cat-tx:#a8cdf5;
+  --b-hot-bg:#3d1f1f; --b-hot-bd:#6e2f2f; --b-hot-tx:#ff9d9d;
+  --b-cl-bg:#2a2a2a; --b-cl-tx:#8a8a8a;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.18);
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f4ef; --bg2:#efece5; --panel:#ffffff; --panel2:#f2efe8; --line:#ddd7cc;
+    --txt:#1b2128; --mut:#5d6a78; --accent:#0b5fa5; --accent2:#0d7a53;
+    --chip:#e9e5dc;
+    --b-new-bg:#e2f4e9; --b-new-bd:#9ed3b3; --b-new-tx:#1a6a3d;
+    --b-ext-bg:#fdf0d5; --b-ext-bd:#e0b96a; --b-ext-tx:#7a5608;
+    --b-cat-bg:#e4eefb; --b-cat-bd:#a9c8ea; --b-cat-tx:#17497a;
+    --b-hot-bg:#fbe4e4; --b-hot-bd:#e2a3a3; --b-hot-tx:#8d1c1c;
+    --b-cl-bg:#eceae4; --b-cl-tx:#6a6a6a;
+    --shadow:0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.06);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 var(--font);
+  background-image:radial-gradient(1200px 400px at 50% -160px, rgba(90,169,248,.09), transparent 70%);}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+header.top .wrap{padding:22px 18px 18px}
+.brand{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+h1{font-size:23px;margin:0;letter-spacing:.2px}
+h1 span{color:var(--mut);font-weight:500;font-size:15px}
+.stamp{font-size:12px;color:var(--mut);background:var(--panel2);border:1px solid var(--line);
+  padding:5px 10px;border-radius:999px;white-space:nowrap;font-family:var(--mono);letter-spacing:.2px}
+.sub{color:var(--mut);font-size:13.5px;margin-top:8px;max-width:900px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat b{display:block;font-size:23px;line-height:1.15;letter-spacing:-.3px}
+.stat span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);
+  margin-top:4px;font-family:var(--mono)}
+.stat.hot b{color:var(--b-hot-tx)} .stat.warn b{color:var(--b-ext-tx)} .stat.ok b{color:var(--accent2)}
+
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:14px 0 8px;box-shadow:var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+input[type=search],select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;outline:none;min-width:0}
+input[type=search]{flex:1 1 260px;min-width:170px}
+select{max-width:230px}
+input[type=search]:focus,select:focus{border-color:var(--accent)}
+.toggle{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;padding:7px 11px;font-size:13px;cursor:pointer;user-select:none;color:var(--txt)}
+.toggle input{accent-color:var(--accent);margin:0}
+.toggle.on{border-color:var(--accent);background:var(--b-cat-bg)}
+.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;
+  padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent)}
+.count{font-size:13px;color:var(--mut);margin:8px 2px 12px}
+.count b{color:var(--txt)}
+
+#list{display:flex;flex-direction:column;gap:10px;padding-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.card.d7{border-left-color:var(--b-hot-bd)} .card.d14{border-left-color:var(--b-ext-bd)}
+.card.applied{opacity:.74;border-left-color:var(--b-new-bd)}
+.card.skipped{opacity:.45}
+.card.closed{opacity:.5}
+.chead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+.ctitle{flex:1 1 340px;min-width:0}
+.ctitle .org{font-size:12.5px;color:var(--mut);letter-spacing:.2px}
+.ctitle .post{font-size:16.5px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.badge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--txt);white-space:nowrap}
+.badge.new{background:var(--b-new-bg);border-color:var(--b-new-bd);color:var(--b-new-tx)}
+.badge.ext{background:var(--b-ext-bg);border-color:var(--b-ext-bd);color:var(--b-ext-tx)}
+.badge.cat{background:var(--b-cat-bg);border-color:var(--b-cat-bd);color:var(--b-cat-tx)}
+.badge.days-hot{background:var(--b-hot-bg);border-color:var(--b-hot-bd);color:var(--b-hot-tx)}
+.badge.days-warn{background:var(--b-ext-bg);border-color:var(--b-ext-bd);color:var(--b-ext-tx)}
+.badge.days-ok{background:var(--b-cat-bg);border-color:var(--b-cat-bd);color:var(--b-cat-tx)}
+.badge.closed{background:var(--b-cl-bg);border-color:var(--line);color:var(--b-cl-tx)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px 16px;margin-top:12px}
+.f{font-size:13px;min-width:0;overflow-wrap:anywhere}
+.f span{display:block;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:1px}
+.f b{font-weight:600}
+.note{margin-top:10px;font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}
+.cfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.statusbtns{display:flex;gap:6px}
+.sbtn{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);
+  color:var(--mut);cursor:pointer;font-family:inherit}
+.sbtn:hover{border-color:var(--accent);color:var(--txt)}
+.sbtn.active.save{background:var(--b-cat-bg);border-color:var(--b-cat-bd);color:var(--b-cat-tx)}
+.sbtn.active.applied{background:var(--b-new-bg);border-color:var(--b-new-bd);color:var(--b-new-tx)}
+.sbtn.active.skip{background:var(--b-hot-bg);border-color:var(--b-hot-bd);color:var(--b-hot-tx)}
+
+.empty{text-align:center;color:var(--mut);padding:40px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 40px;color:var(--mut);font-size:12.5px}
+footer .wrap p{margin:6px 0}
+.kbd{font-family:var(--mono);font-size:11.5px;background:var(--panel2);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+@media(max-width:640px){
+  h1{font-size:19px} .post{font-size:15px!important}
+  .badges{justify-content:flex-start}
+  .fields{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion: no-preference){
+  .card{animation:rise .22s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Government Job Tracker <span>· India · open notifications only</span></h1>
+      <div class="stamp">Built 26 December 2026, 07:06 IST</div>
+    </div>
+    <p class="sub">Central government, state boards and PSCs, PSUs, banks, defence and police, judiciary, universities and health.
+      Apprenticeships and student internships are excluded. Every last date below was checked on or after 26 December 2026;
+      closed notifications have been removed. <strong>Confirm the date on the official portal before you pay any fee.</strong></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="stats" id="stats"></section>
+
+  <section class="toolbar" aria-label="Filters">
+    <div class="row">
+      <input type="search" id="q" placeholder="Search organisation, post, qualification or location…" autocomplete="off">
+      <select id="cat" aria-label="Category"></select>
+      <select id="loc" aria-label="Location"></select>
+      <select id="qual" aria-label="Qualification level"></select>
+    </div>
+    <div class="row">
+      <select id="status" aria-label="My status"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="date">Sort: last date (soonest)</option>
+        <option value="vac">Sort: most vacancies</option>
+        <option value="posted">Sort: newest notification</option>
+        <option value="org">Sort: organisation A–Z</option>
+      </select>
+      <label class="toggle" id="t7wrap"><input type="checkbox" id="t7"> Closes in 7 days</label>
+      <label class="toggle" id="tnewwrap"><input type="checkbox" id="tnew"> New this week</label>
+      <label class="toggle" id="textwrap"><input type="checkbox" id="text"> Extended dates</label>
+      <label class="toggle" id="tclosedwrap"><input type="checkbox" id="tclosed"> Show closed</label>
+      <button class="btn" id="reset" title="Clear all your status marks">Reset my marks</button>
+    </div>
+  </section>
+
+  <div class="count" id="count"></div>
+  <section id="list" aria-live="polite"></section>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>How to use it:</strong> mark a job <span class="kbd">Saved</span>, <span class="kbd">Applied</span> or <span class="kbd">Skip</span> —
+        your marks are stored in this browser only (localStorage) and survive a reload. <span class="kbd">/</span> jumps to the search box.</p>
+      <p>Days-left is calculated live from today's date on your device, so a card turns “Closed” the day after its last date.</p>
+      <p><strong>Disclaimer:</strong> this tracker is a reading aid, not an official notice. Vacancies, eligibility and dates change — extensions and corrigenda are common.
+        Always open the official link and read the full notification before applying or paying.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const JOBS = [{"id": "ap-police-constable-2026", "org": "State Level Police Recruitment Board, Andhra Pradesh", "post": "Police Constable", "vac": 1156, "qual": "Intermediate / 10th + physical standards (per notice)", "exp": "None", "loc": "Andhra Pradesh", "last": "2026-12-26", "cat": "Police", "posted": "2026-11-20", "ext": true, "url": "https://slprb.ap.gov.in/", "notice": "", "note": "Last date extended; exam 28 Feb 2027.", "qualLevel": "10th / 12th"}, {"id": "nhpc-te-2026", "org": "NHPC Limited (with NHDC)", "post": "Trainee Engineer / Trainee Officer (GATE)", "vac": 250, "qual": "B.E./B.Tech (GATE score)", "exp": "Fresher (GATE-based)", "loc": "NHPC/NHDC projects across India", "last": "2026-12-26", "cat": "PSU", "posted": "2026-11-24", "ext": false, "url": "https://www.nhpcindia.com/", "notice": "", "note": "Two notifications: 205 posts (Civil/Electrical/Mechanical, GATE 2025/26) + 45 posts (E&C, Environment, IT, Geology, Geophysics, GATE 2026). Some trackers total it as 291.", "qualLevel": "Engineering graduate (B.E./B.Tech)"}, {"id": "wbpsc-lda-2026", "org": "West Bengal Public Service Commission", "post": "Livestock Development Assistant", "vac": 270, "qual": "As per notice", "exp": "None", "loc": "West Bengal", "last": "2026-12-27", "cat": "State PSC / Board", "posted": "2026-12-05", "ext": false, "url": "https://wbpsc.gov.in/", "notice": "", "note": "Advertisement 23/2024.", "qualLevel": "As per notice"}, {"id": "bhel-trainee-2026", "org": "Bharat Heavy Electricals Limited", "post": "Engineer Trainee & Supervisor Trainee", "vac": 415, "qual": "B.E./B.Tech (Engineer Trainee); Diploma (Supervisor Trainee)", "exp": "Fresher", "loc": "All India", "last": "2026-12-28", "cat": "PSU", "posted": "2026-12-05", "ext": false, "url": "https://careers.bhel.in/", "notice": "", "note": "", "qualLevel": "Engineering graduate (B.E./B.Tech)"}, {"id": "bob-so-2026", "org": "Bank of Baroda", "post": "AI Engineer & Specialist Officers", "vac": 243, "qual": "B.E./B.Tech/MCA + prescribed experience", "exp": "Experienced (post-wise)", "loc": "All India", "last": "2026-12-28", "cat": "Bank", "posted": "2026-12-08", "ext": false, "url": "https://www.bankofbaroda.in/career", "notice": "", "note": "Advt 2026/21 and 2026/22.", "qualLevel": "Engineering graduate (B.E./B.Tech)"}, {"id": "ossc-chsl-2026", "org": "Odisha Staff Selection Commission", "post": "CHSL (Specialist) Group B/C posts", "vac": 132, "qual": "Graduate (post-wise)", "exp": "None", "loc": "Odisha", "last": "2026-12-28", "cat": "State PSC / Board", "posted": "2026-12-08", "ext": false, "url": "https://www.ossc.gov.in/", "notice": "", "note": "", "qualLevel": "Graduate"}, {"id": "jkssb-je-civil-2026", "org": "Jammu & Kashmir Services Selection Board", "post": "Junior Engineer (Civil) — Jal Shakti & PWD (R&B)", "vac": 458, "qual": "Diploma / Degree in Civil Engineering", "exp": "None", "loc": "Jammu & Kashmir", "last": "2026-12-29", "cat": "State PSC / Board", "posted": "2026-11-30", "ext": false, "url": "https://www.jkssb.nic.in/", "notice": "", "note": "Advt No. 11 of 2026; applications 30 Nov – 29 Dec 2026.", "qualLevel": "Engineering diploma"}, {"id": "wbpsc-vo-2026", "org": "West Bengal Public Service Commission", "post": "Veterinary Officer", "vac": 237, "qual": "B.V.Sc (as per notice)", "exp": "None", "loc": "West Bengal", "last": "2026-12-29", "cat": "Health", "posted": "2026-12-09", "ext": false, "url": "https://wbpsc.gov.in/", "notice": "", "note": "Advt 07/2026; applications 9–29 Dec 2026.", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "bel-sae-2026", "org": "Bharat Electronics Limited", "post": "Senior Assistant Engineer", "vac": 33, "qual": "B.E./B.Tech", "exp": "As per notice", "loc": "Bengaluru (Mil Com SBU); site postings across India", "last": "2026-12-29", "cat": "PSU", "posted": "2026-12-08", "ext": false, "url": "https://bel-india.in/", "notice": "", "note": "", "qualLevel": "Engineering graduate (B.E./B.Tech)"}, {"id": "uksssc-constable-2026", "org": "Uttarakhand Subordinate Service Selection Commission", "post": "Uniformed Constable (Group C) — Police Constable, Fireman, Forest Guard, Jail Warder & more", "vac": 1684, "qual": "Intermediate (12th)", "exp": "None", "loc": "Uttarakhand", "last": "2026-12-30", "cat": "Police", "posted": "2026-11-17", "ext": true, "url": "https://ukssscrecruitment.in/UKSSSC_PAGES/Advertisements.aspx", "notice": "", "note": "Advt 84/UKSSSC/2026. Last date extended from 25 Dec to 30 Dec (corrigendum dated 4 Dec 2026); vacancies revised 1694 → 1684. Forest Guard & Special Tiger Guard age limit raised to 28.", "qualLevel": "10th / 12th"}, {"id": "tn-dhs-2026", "org": "Directorate of Public Health, Tamil Nadu (District Health Society)", "post": "District Health Society posts (as per district notice)", "vac": 283, "qual": "As per notice", "exp": "As per notice", "loc": "Tamil Nadu (district-wise)", "last": "2026-12-30", "cat": "Health", "posted": "2026-12-12", "ext": false, "url": "https://dph.tn.gov.in/", "notice": "", "note": "Closes 5:00 PM.", "qualLevel": "As per notice"}, {"id": "aiims-delhi-jr-2026", "org": "AIIMS New Delhi", "post": "Junior Resident (January 2027 session)", "vac": 220, "qual": "MBBS", "exp": "None", "loc": "New Delhi", "last": "2026-12-30", "cat": "Health", "posted": "2026-12-17", "ext": false, "url": "https://www.aiims.edu/", "notice": "", "note": "Advt F.01/2027-AS/JR.", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "kerala-psc-pp-2026", "org": "Kerala Public Service Commission", "post": "Public Prosecutor & Assistant Professor", "vac": 22, "qual": "LLB (Public Prosecutor) / Post-graduate (Assistant Professor)", "exp": "As per notice", "loc": "Kerala", "last": "2026-12-30", "cat": "State PSC / Board", "posted": "2026-12-10", "ext": false, "url": "https://www.keralapsc.gov.in/", "notice": "", "note": "Closes 11:59 PM.", "qualLevel": "Law graduate"}, {"id": "kerala-psc-iti-2026", "org": "Kerala Public Service Commission", "post": "ITI Trade posts", "vac": 13, "qual": "ITI (post-wise trade)", "exp": "As per notice", "loc": "Kerala", "last": "2026-12-30", "cat": "State PSC / Board", "posted": "2026-12-10", "ext": false, "url": "https://www.keralapsc.gov.in/", "notice": "", "note": "", "qualLevel": "ITI / Diploma"}, {"id": "kerala-psc-bfo-2026", "org": "Kerala Public Service Commission", "post": "Beat Forest Officer (NCA)", "vac": 10, "qual": "12th / as per notice", "exp": "As per notice", "loc": "Kerala (Kannur, Wayanad, Thiruvananthapuram, Ernakulam, Kottayam, Idukki, Palakkad)", "last": "2026-12-30", "cat": "State PSC / Board", "posted": "2026-12-10", "ext": false, "url": "https://www.keralapsc.gov.in/", "notice": "", "note": "", "qualLevel": "10th / 12th"}, {"id": "gbp-nihe-2026", "org": "G.B. Pant National Institute of Himalayan Environment, Almora (MoEFCC)", "post": "Scientist-B/C, Technical Assistant, Administrative Officer, LDC, MTS", "vac": 8, "qual": "Post-graduate / 12th / 10th (post-wise)", "exp": "Post-wise", "loc": "Almora, Uttarakhand", "last": "2026-12-30", "cat": "Central Govt", "posted": "2026-12-10", "ext": false, "url": "https://gbpihed.gov.in/", "notice": "", "note": "Advt GBPI-1/2026; hard copy within 10 days of online closing.", "qualLevel": "Graduate"}, {"id": "hll-pharmacist-2026", "org": "HLL Lifecare Limited", "post": "Assistant Pharmacist, Pharmacist Grade IV & more", "vac": 5, "qual": "Diploma / B.Pharm / D.Pharm", "exp": "As per notice", "loc": "Kerala (as per notice)", "last": "2026-12-30", "cat": "Health", "posted": "2026-12-24", "ext": false, "url": "https://www.lifecarehll.com/careers", "notice": "", "note": "", "qualLevel": "Graduate"}, {"id": "asrb-icar-ta-2026", "org": "Agricultural Scientists Recruitment Board (ICAR)", "post": "Technical Assistant T-3 & Senior Technical Assistant T-4", "vac": 1393, "qual": "Bachelor's degree (post-wise)", "exp": "As per notice", "loc": "All India", "last": "2026-12-31", "cat": "Central Govt", "posted": "2026-11-20", "ext": true, "url": "https://asrb.org.in/", "notice": "", "note": "Last date extended to 31 December 2026.", "qualLevel": "Other / as per notice"}, {"id": "kea-agri-2026", "org": "Karnataka Examinations Authority (Agriculture Dept)", "post": "Agriculture Officer & Assistant Agriculture Officer", "vac": 1386, "qual": "B.Sc (Agriculture) / Diploma (Agriculture)", "exp": "None", "loc": "Karnataka", "last": "2026-12-31", "cat": "State PSC / Board", "posted": "2026-12-05", "ext": false, "url": "https://cetonline.karnataka.gov.in/kea/", "notice": "", "note": "Advt ED/KEA/08 and 09.", "qualLevel": "Graduate"}, {"id": "bpsc-aedo-2026", "org": "Bihar Public Service Commission", "post": "Assistant Education Development Officer (AEDO)", "vac": 935, "qual": "Graduate", "exp": "None", "loc": "Bihar", "last": "2026-12-31", "cat": "State PSC / Board", "posted": "2026-11-26", "ext": false, "url": "https://bpsc.bihar.gov.in/", "notice": "https://bpsconline.bihar.gov.in", "note": "Advt 16/2026; fee payment till 30 Dec 2026.", "qualLevel": "Graduate"}, {"id": "bom-scale2-2026", "org": "Bank of Maharashtra", "post": "Generalist Officer Scale II", "vac": 500, "qual": "Graduate + prescribed experience", "exp": "Experienced (Scale II)", "loc": "All India", "last": "2026-12-31", "cat": "Bank", "posted": "2026-12-10", "ext": false, "url": "https://www.bankofmaharashtra.in/", "notice": "", "note": "", "qualLevel": "Graduate"}, {"id": "bseidc-ae-je-2026", "org": "Bihar State Educational Infrastructure Development Corporation (BSEIDC)", "post": "Assistant Engineer & Junior Engineer (Civil)", "vac": 264, "qual": "Degree / Diploma in Civil Engineering", "exp": "Experience as per notice", "loc": "Bihar", "last": "2026-12-31", "cat": "PSU", "posted": "2026-12-01", "ext": false, "url": "https://bseidc.bihar.gov.in/", "notice": "", "note": "Advt 04/2026.", "qualLevel": "Engineering diploma"}, {"id": "osssc-ophthalmic-2026", "org": "Odisha Sub-ordinate Staff Selection Commission", "post": "Ophthalmic Officer (District Cadre Group C)", "vac": 238, "qual": "Diploma / B.Sc in Optometry (as per notice)", "exp": "None", "loc": "Odisha (29 districts)", "last": "2026-12-31", "cat": "Health", "posted": "2026-12-05", "ext": true, "url": "https://www.osssc.gov.in/", "notice": "", "note": "Last date extended to 31 Dec 2026; online registration/re-registration closes 27 Dec 2026.", "qualLevel": "Graduate"}, {"id": "dnhdd-teacher-2026", "org": "Directorate of Education, DNH & DD (Samagra Shiksha)", "post": "Primary & Upper Primary Teacher", "vac": 221, "qual": "Graduate + B.Ed / D.El.Ed (as per notice)", "exp": "As per notice", "loc": "Dadra & Nagar Haveli and Daman & Diu", "last": "2026-12-31", "cat": "State PSC / Board", "posted": "2026-12-05", "ext": false, "url": "https://dnhdd.gov.in/", "notice": "", "note": "Offline application; Advt 8957.", "qualLevel": "Engineering graduate (B.E./B.Tech)"}, {"id": "uksssc-si-2026", "org": "Uttarakhand Subordinate Service Selection Commission", "post": "Uniformed Sub-Inspector (Group C)", "vac": 200, "qual": "Graduate (as per notice)", "exp": "None", "loc": "Uttarakhand", "last": "2026-12-31", "cat": "Police", "posted": "2026-12-01", "ext": false, "url": "https://ukssscrecruitment.in/UKSSSC_PAGES/Advertisements.aspx", "notice": "", "note": "Advt 85/UKSSSC/2026; applications 1–31 Dec 2026.", "qualLevel": "Graduate"}, {"id": "aiims-mangalagiri-faculty-2026", "org": "AIIMS Mangalagiri", "post": "Faculty — Professor, Associate & Assistant Professor", "vac": 26, "qual": "MD/MS/DM/MCh with teaching experience", "exp": "Experienced", "loc": "Mangalagiri, Guntur (Andhra Pradesh)", "last": "2026-12-31", "cat": "Health", "posted": "2026-12-05", "ext": false, "url": "https://aiimsmangalagiri.edu.in/", "notice": "", "note": "", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "negd-vapt-2026", "org": "National e-Governance Division (MeitY)", "post": "Application Security / VAPT Engineer", "vac": 1, "qual": "Relevant degree", "exp": "Hands-on security experience required", "loc": "New Delhi", "last": "2026-12-31", "cat": "Central Govt", "posted": "2026-12-18", "ext": false, "url": "https://negd.gov.in/", "notice": "https://ora.digitalindiacorporation.in/", "note": "Contractual; Advt N-22030/86/2024-DIC.", "qualLevel": "Other / as per notice"}, {"id": "army-havildar-sports-2026", "org": "Indian Army", "post": "Direct Entry Havildar & Naib Subedar (Sports)", "vac": null, "qual": "As per notice (sports quota)", "exp": "Sports achievement as per notice", "loc": "All India", "last": "2026-12-31", "cat": "Defence", "posted": "2026-11-23", "ext": false, "url": "https://joinindianarmy.nic.in/", "notice": "", "note": "Vacancy count not printed in the notice.", "qualLevel": "As per notice"}, {"id": "aiims-bhubaneswar-sr-2026", "org": "AIIMS Bhubaneswar", "post": "Senior Resident (Non-Academic)", "vac": 87, "qual": "MD/MS/DNB", "exp": "As per notice", "loc": "Bhubaneswar, Odisha", "last": "2027-01-03", "cat": "Health", "posted": "2026-12-20", "ext": false, "url": "https://recruitment.aiimsbhubaneswar.edu.in/", "notice": "", "note": "Advt AIIMS-BBR-2026-0002; applications 20 Dec 2026 – 3 Jan 2027 per the AIIMS Bhubaneswar recruitment portal (some trackers show 4 Jan).", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "ntpc-internal-audit-2026", "org": "NTPC Limited", "post": "Executive (Internal Audit)", "vac": 3, "qual": "CA / CMA", "exp": "Experience as per Advt 19/26", "loc": "All India", "last": "2027-01-07", "cat": "PSU", "posted": "2026-12-24", "ext": false, "url": "https://www.ntpc.co.in/en/careers", "notice": "", "note": "Fixed-term posts; Advt 19/26; closes 6:00 PM.", "qualLevel": "Other / as per notice"}, {"id": "upsrtc-conductor-2027", "org": "UPSRTC, Meerut", "post": "Bus Conductor", "vac": 405, "qual": "10th/12th + valid licence (as per notice)", "exp": "None", "loc": "Uttar Pradesh (Meerut region)", "last": "2027-01-08", "cat": "State PSC / Board", "posted": "2026-12-18", "ext": false, "url": "https://www.upsrtc.com/", "notice": "", "note": "", "qualLevel": "10th / 12th"}, {"id": "mppsc-sse-2027", "org": "Madhya Pradesh Public Service Commission", "post": "State Service Examination 2027 (SSE)", "vac": 361, "qual": "Graduate", "exp": "None", "loc": "Madhya Pradesh", "last": "2027-01-08", "cat": "State PSC / Board", "posted": "2026-12-18", "ext": false, "url": "https://mppsc.mp.gov.in/", "notice": "", "note": "A combined SSE + State Forest Service notification lists 397 posts (361 SSE + 36 ACF/Forest Ranger).", "qualLevel": "Graduate"}, {"id": "iiit-kota-faculty-2026", "org": "IIIT Kota", "post": "Professor, Associate Professor, Assistant Professor (Grade I & II)", "vac": 25, "qual": "Ph.D (as per UGC norms)", "exp": "Post-wise", "loc": "Kota, Rajasthan", "last": "2027-01-08", "cat": "University", "posted": "2026-12-11", "ext": false, "url": "https://iiitkota.ac.in/", "notice": "", "note": "Advt IIITK/Recruitment/2026/01; hard copy by 15 Jan 2027.", "qualLevel": "Ph.D / Post-graduate"}, {"id": "rcf-officer-finance-2027", "org": "Rashtriya Chemicals & Fertilizers (RCF)", "post": "Officer (Finance) E1 Grade", "vac": null, "qual": "Graduate / CA / CMA / MBA (Finance)", "exp": "As per notice", "loc": "Mumbai, Maharashtra", "last": "2027-01-09", "cat": "PSU", "posted": "2026-12-24", "ext": false, "url": "https://www.rcfltd.com/", "notice": "https://www.ibps.in/index.php/recruitment/", "note": "Applications via IBPS portal; closes 5:00 PM.", "qualLevel": "Graduate"}, {"id": "uppbpb-constable-2026", "org": "UP Police Recruitment & Promotion Board", "post": "Constable (Civil Police) & Constable (Special Security Force)", "vac": 2954, "qual": "Class 12 (Intermediate)", "exp": "None", "loc": "Uttar Pradesh", "last": "2027-01-10", "cat": "Police", "posted": "2026-12-10", "ext": false, "url": "https://uppbpb.gov.in/", "notice": "", "note": "2060 Civil Police (men & women) + 894 SSF (men only). OTR mandatory; fee payment till 10 Jan 2027.", "qualLevel": "10th / 12th"}, {"id": "ippb-ja-am-2026", "org": "India Post Payments Bank", "post": "Junior Associate & Assistant Manager (Scale I) — deputation", "vac": 285, "qual": "Graduate", "exp": "Serving govt/PSU/autonomous body employees (deputation)", "loc": "All India", "last": "2027-01-10", "cat": "Bank", "posted": "2026-12-15", "ext": false, "url": "https://www.ippbonline.bank.in/", "notice": "", "note": "176 Junior Associate + 109 Assistant Manager; Advt IPPB/CO/HR/RECT/2026-27/03.", "qualLevel": "Graduate"}, {"id": "nabard-am-2026", "org": "NABARD", "post": "Assistant Manager Grade A (RDBS, Rajbhasha, Protocol & Security)", "vac": 158, "qual": "Graduate / Post-graduate (post-wise)", "exp": "None", "loc": "All India", "last": "2027-01-11", "cat": "Bank", "posted": "2026-12-20", "ext": false, "url": "https://www.nabard.org/careers.aspx", "notice": "", "note": "Advt 06/Grade A/2026-27: RDBS 150 + Rajbhasha 4 + Protocol & Security 4; applications from 23 Dec 2026.", "qualLevel": "Graduate"}, {"id": "aiims-rajkot-sr-2026", "org": "AIIMS Rajkot", "post": "Senior Resident (Non-DM/MCh)", "vac": 98, "qual": "MD/MS/DNB", "exp": "As per notice", "loc": "Rajkot, Gujarat", "last": "2027-01-11", "cat": "Health", "posted": "2026-12-01", "ext": false, "url": "https://aiimsrajkot.edu.in/", "notice": "", "note": "Advt AIIMS/RJT/AS/SR/R-4/2026/4277.", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "aiims-nagpur-faculty-2026", "org": "AIIMS Nagpur", "post": "Professor, Additional Professor, Associate Professor, Assistant Professor", "vac": 72, "qual": "MD/MS/DM/MCh with teaching experience", "exp": "Experienced", "loc": "Nagpur, Maharashtra", "last": "2027-01-11", "cat": "Health", "posted": "2026-12-12", "ext": false, "url": "https://aiimsnagpur.edu.in/", "notice": "", "note": "Advt AIIMS/NGP/Admin I/Faculty/2026/02; hard copy by 18 Jan 2027.", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "navy-btech-cadet-2027", "org": "Indian Navy", "post": "10+2 (BTech) Cadet Entry Scheme — Permanent Commission", "vac": 60, "qual": "10+2 with 70% in PCM + 50% English + JEE Main 2026 rank", "exp": "None", "loc": "All India (Indian Naval Academy, Ezhimala)", "last": "2027-01-11", "cat": "Defence", "posted": "2026-12-14", "ext": false, "url": "https://www.joinindiannavy.gov.in/", "notice": "", "note": "30 Mechanical + 30 Electronics & Communication; course starts July 2027.", "qualLevel": "Other / as per notice"}, {"id": "maharashtra-mvd-driver-2026", "org": "Maharashtra Motor Vehicle Department", "post": "Vehicle Driver", "vac": 117, "qual": "10th pass + driving licence (as per notice)", "exp": "As per notice", "loc": "Maharashtra", "last": "2027-01-13", "cat": "State PSC / Board", "posted": "2026-12-18", "ext": false, "url": "https://transport.maharashtra.gov.in/", "notice": "", "note": "", "qualLevel": "10th / 12th"}, {"id": "aiims-raebareli-faculty-2026", "org": "AIIMS Raebareli", "post": "Professor, Additional Professor, Associate Professor, Assistant Professor", "vac": 82, "qual": "MD/MS/DM/MCh with teaching experience", "exp": "Experienced", "loc": "Raebareli, Uttar Pradesh", "last": "2027-01-13", "cat": "Health", "posted": "2026-12-08", "ext": false, "url": "https://aiimsrbl.edu.in/", "notice": "https://www.recruitment.aiimsrbl.edu.in/static/uploads/advertisements/00c52e9b-057c-45e7-9649-e4425155839f.pdf", "note": "Advt AIIMS/RBL/REC/FACULTY/2026/631; opens 14 Dec 2026, closes 5:00 PM.", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}, {"id": "calcutta-hc-district-judge-2026", "org": "High Court at Calcutta", "post": "District Judge (Entry Level), West Bengal Judicial Service", "vac": 11, "qual": "LL.B. + 7 years practice as advocate (or eligible judicial officer)", "exp": "7 years minimum", "loc": "West Bengal (exam centres Kolkata, Jalpaiguri, Port Blair)", "last": "2027-01-14", "cat": "Judiciary", "posted": "2026-12-07", "ext": false, "url": "https://www.calcuttahighcourt.gov.in/", "notice": "", "note": "Notification 5851-RG; application by post/courier, must reach by 4:30 PM.", "qualLevel": "Law graduate"}, {"id": "canara-io-cdo-2026", "org": "Canara Bank", "post": "Internal Ombudsman & Chief Digital Officer (contract)", "vac": 2, "qual": "Graduate (IO); B.E./B.Tech CS/IT or MCA (CDO)", "exp": "7 yrs (IO); 15 yrs incl. 7 senior (CDO)", "loc": "Bengaluru, Karnataka", "last": "2027-01-14", "cat": "Bank", "posted": "2026-12-22", "ext": false, "url": "https://www.canarabank.bank.in/pages/recruitment", "notice": "https://ibpsreg.ibps.in/cabocdonov26/", "note": "1 Internal Ombudsman + 1 Chief Digital Officer; contract basis, 3 years.", "qualLevel": "Engineering graduate (B.E./B.Tech)"}, {"id": "bsf-si-ldce-2026", "org": "Border Security Force (CAPF LDCE)", "post": "Sub-Inspector (GD) — LDCE", "vac": 1167, "qual": "Graduate degree", "exp": "Serving BSF/CRPF/ITBP/SSB personnel with 4 years regular service", "loc": "All India", "last": "2027-01-15", "cat": "Police", "posted": "2026-11-12", "ext": true, "url": "https://bsf.mha.gov.in/", "notice": "", "note": "Last date extended from 31 Dec 2026 to 15 Jan 2027. ITBP 430, CRPF 377, BSF 235, SSB 125. Max age 32.", "qualLevel": "Graduate"}, {"id": "jammu-univ-uiet-2026", "org": "University of Jammu (UIET Kathua)", "post": "Assistant Professor & Associate Professor", "vac": 19, "qual": "Master's + NET/Ph.D (UGC norms)", "exp": "As per UGC norms", "loc": "Kathua, Jammu & Kashmir", "last": "2027-01-17", "cat": "University", "posted": "2026-12-17", "ext": false, "url": "https://jammuuniversity.ac.in/", "notice": "https://jammuuniversity.ac.in/sites/default/files/inline-files/Advertisement%20%20UIET.pdf", "note": "19 posts as listed in the notice; online applications opened 18 Dec 2026.", "qualLevel": "Ph.D / Post-graduate"}, {"id": "rpcau-sms-2026", "org": "Dr. Rajendra Prasad Central Agricultural University, Pusa", "post": "Subject Matter Specialist (T-6)", "vac": 42, "qual": "Post-graduate in agriculture/allied (as per notice)", "exp": "As per notice", "loc": "Pusa, Bihar (Krishi Vigyan Kendras)", "last": "2027-01-18", "cat": "University", "posted": "2026-12-21", "ext": false, "url": "https://rpcau.ac.in/", "notice": "", "note": "Advt RPCAU/04/2026 dated 21 Dec 2026.", "qualLevel": "Graduate"}, {"id": "doon-univ-ap-2026", "org": "Doon University, Dehradun", "post": "Assistant Professor", "vac": null, "qual": "Master's + NET/Ph.D (UGC 2018 norms)", "exp": "As per UGC norms", "loc": "Dehradun, Uttarakhand", "last": "2027-01-18", "cat": "University", "posted": "2026-12-17", "ext": false, "url": "https://doonuniversity.ac.in/", "notice": "https://doonuniversity.ac.in/files/upload/docs/assistant-professor-20261217162904-tlDP.pdf", "note": "Online form closes 18 Jan 2027; hard copy by 25 Jan 2027. Vacancy count not printed in the notice.", "qualLevel": "Ph.D / Post-graduate"}, {"id": "gujarat-hc-steno-2026", "org": "High Court of Gujarat", "post": "Translator & Stenographer Grade-II (English/Gujarati)", "vac": 237, "qual": "Graduate + shorthand/translation speed (as per notice)", "exp": "None", "loc": "Gujarat (High Court & District Courts)", "last": "2027-01-20", "cat": "Judiciary", "posted": "2026-12-21", "ext": false, "url": "https://gujarathighcourt.nic.in/", "notice": "", "note": "Translator 6, English Stenographer 99 + 74, Gujarati Stenographer 58.", "qualLevel": "Graduate"}, {"id": "tgpsc-technical-2026", "org": "Telangana Public Service Commission", "post": "Technical posts — Technical Assistant, Sub-Overseer, Surveyor, Tracer & more", "vac": 235, "qual": "ITI / Diploma (post-wise)", "exp": "None", "loc": "Telangana", "last": "2027-01-20", "cat": "State PSC / Board", "posted": "2026-12-21", "ext": false, "url": "https://www.tspsc.gov.in/", "notice": "", "note": "Notification 08/G/MS/2026; applications 23 Dec 2026 – 20 Jan 2027, closes 5:00 PM.", "qualLevel": "ITI / Diploma"}, {"id": "aiims-patna-sr-2026", "org": "AIIMS Patna", "post": "Senior Resident (Non-Academic)", "vac": 128, "qual": "MD/MS/DNB", "exp": "As per notice", "loc": "Patna, Bihar", "last": "2027-01-20", "cat": "Health", "posted": "2026-12-21", "ext": false, "url": "https://aiimspatna.edu.in/", "notice": "", "note": "Advt F-208799/SR-Rect. (Res. Sch.)/2026/4573; applications 26 Dec 2026 – 20 Jan 2027; exam 14 Feb 2027.", "qualLevel": "Medical (MBBS / MD / MS / DNB)"}];
+const BUILD = "2026-12-26T07:06:32+05:30";
+const STORE_KEY = "govtJobTrackerStatus_v1";
+
+/* ---------- helpers ---------- */
+const MS_DAY = 86400000;
+const today = (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })();
+const buildDate = (() => { const d = new Date(BUILD); d.setHours(0,0,0,0); return d; })();
+
+function parseDate(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function daysLeft(s){ return Math.round((parseDate(s) - today) / MS_DAY); }
+function fmtDate(s){
+  const d = parseDate(s);
+  return d.toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"});
+}
+function isNew(j){ return (parseDate(j.posted) >= new Date(2026,11,19)); }
+function nf(n){ return n.toLocaleString("en-IN"); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------- status store ---------- */
+let store = {};
+try { store = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e){ store = {}; }
+function saveStore(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e){} }
+
+/* ---------- populate selects ---------- */
+const uniq = a => [...new Set(a)].sort((x,y)=>x.localeCompare(y));
+const cats = uniq(JOBS.map(j=>j.cat));
+const locs = uniq(JOBS.map(j=>j.loc));
+const quals = uniq(JOBS.map(j=>j.qualLevel));
+
+function fill(sel, items, allLabel){
+  sel.innerHTML = `<option value="">${allLabel}</option>` + items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+fill(document.getElementById("cat"), cats, "All categories");
+fill(document.getElementById("loc"), locs, "All locations");
+fill(document.getElementById("qual"), quals, "Any qualification");
+document.getElementById("status").innerHTML =
+  `<option value="">Any status</option><option value="untouched">Not marked</option>` +
+  `<option value="save">Saved</option><option value="applied">Applied</option><option value="skip">Skipped</option>`;
+
+/* ---------- stats ---------- */
+function statCards(){
+  const open = JOBS.filter(j => daysLeft(j.last) >= 0);
+  const vac = open.reduce((a,j)=>a+(j.vac||0),0);
+  const d7 = open.filter(j => daysLeft(j.last) <= 7).length;
+  const nw = open.filter(isNew).length;
+  const ex = open.filter(j => j.ext).length;
+  const applied = Object.values(store).filter(v=>v==="applied").length;
+  const saved = Object.values(store).filter(v=>v==="save").length;
+  const cards = [
+    [open.length, "Open notifications", ""],
+    [nf(vac), "Vacancies listed", "ok"],
+    [d7, "Close in 7 days", "hot"],
+    [nw, "New this week", ""],
+    [ex, "Extended dates", "warn"],
+    [saved + " / " + applied, "Saved / Applied", ""]
+  ];
+  document.getElementById("stats").innerHTML = cards.map(c =>
+    `<div class="stat ${c[2]}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+}
+
+/* ---------- rendering ---------- */
+function badgeDays(d){
+  if (d < 0) return `<span class="badge closed">Closed</span>`;
+  if (d === 0) return `<span class="badge days-hot">Closes today</span>`;
+  if (d <= 7) return `<span class="badge days-hot">${d} day${d>1?"s":""} left</span>`;
+  if (d <= 21) return `<span class="badge days-warn">${d} days left</span>`;
+  return `<span class="badge days-ok">${d} days left</span>`;
+}
+
+function card(j){
+  const d = daysLeft(j.last);
+  const st = store[j.id] || "";
+  const cls = ["card", d < 0 ? "closed" : d <= 7 ? "d7" : d <= 14 ? "d14" : "", st === "applied" ? "applied" : st === "skip" ? "skipped" : ""].join(" ");
+  const links = [`<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Official portal ↗</a>`];
+  if (j.notice) links.push(`<a href="${esc(j.notice)}" target="_blank" rel="noopener noreferrer">Notice / apply link ↗</a>`);
+  return `<article class="${cls}" data-id="${j.id}">
+    <div class="chead">
+      <div class="ctitle">
+        <div class="org">${esc(j.org)}</div>
+        <div class="post">${esc(j.post)}</div>
+      </div>
+      <div class="badges">
+        <span class="badge cat">${esc(j.cat)}</span>
+        ${j.ext ? '<span class="badge ext">Extended</span>' : ''}
+        ${isNew(j) ? '<span class="badge new">New</span>' : ''}
+        ${badgeDays(d)}
+      </div>
+    </div>
+    <div class="fields">
+      <div class="f"><span>Vacancies</span><b>${j.vac ? nf(j.vac) : "As per notice"}</b></div>
+      <div class="f"><span>Minimum qualification</span><b>${esc(j.qual)}</b></div>
+      <div class="f"><span>Experience</span><b>${esc(j.exp)}</b></div>
+      <div class="f"><span>Location</span><b>${esc(j.loc)}</b></div>
+      <div class="f"><span>Last date</span><b>${fmtDate(j.last)}</b></div>
+      <div class="f"><span>Notified</span><b>${fmtDate(j.posted)}</b></div>
+    </div>
+    ${j.note ? `<div class="note">${esc(j.note)}</div>` : ""}
+    <div class="cfoot">
+      <div class="links">${links.join("")}</div>
+      <div class="statusbtns">
+        <button class="sbtn save ${st==="save"?"active":""}" data-st="save">Save</button>
+        <button class="sbtn applied ${st==="applied"?"active":""}" data-st="applied">Applied</button>
+        <button class="sbtn skip ${st==="skip"?"active":""}" data-st="skip">Skip</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function currentFilters(){
+  return {
+    q: document.getElementById("q").value.trim().toLowerCase(),
+    cat: document.getElementById("cat").value,
+    loc: document.getElementById("loc").value,
+    qual: document.getElementById("qual").value,
+    status: document.getElementById("status").value,
+    sort: document.getElementById("sort").value,
+    d7: document.getElementById("t7").checked,
+    isnew: document.getElementById("tnew").checked,
+    ext: document.getElementById("text").checked,
+    closed: document.getElementById("tclosed").checked
+  };
+}
+
+function apply(){
+  const f = currentFilters();
+  let rows = JOBS.filter(j => {
+    const d = daysLeft(j.last);
+    if (d < 0 && !f.closed) return false;
+    if (f.cat && j.cat !== f.cat) return false;
+    if (f.loc && j.loc !== f.loc) return false;
+    if (f.qual && j.qualLevel !== f.qual) return false;
+    if (f.d7 && !(d >= 0 && d <= 7)) return false;
+    if (f.isnew && !isNew(j)) return false;
+    if (f.ext && !j.ext) return false;
+    const st = store[j.id] || "";
+    if (f.status === "untouched" && st) return false;
+    if (f.status && f.status !== "untouched" && st !== f.status) return false;
+    if (f.q){
+      const hay = (j.org+" "+j.post+" "+j.qual+" "+j.loc+" "+j.cat+" "+j.note+" "+j.exp).toLowerCase();
+      if (!hay.includes(f.q)) return false;
+    }
+    return true;
+  });
+
+  const s = f.sort;
+  rows.sort((a,b) => {
+    if (s === "vac") return (b.vac||0) - (a.vac||0);
+    if (s === "org") return a.org.localeCompare(b.org);
+    if (s === "posted") return b.posted.localeCompare(a.posted);
+    return a.last.localeCompare(b.last) || (b.vac||0) - (a.vac||0);
+  });
+
+  const list = document.getElementById("list");
+  list.innerHTML = rows.length ? rows.map(card).join("")
+    : `<div class="empty">No notification matches these filters.<br>Try clearing a filter or the search box.</div>`;
+
+  const vac = rows.reduce((a,j)=>a+(j.vac||0),0);
+  document.getElementById("count").innerHTML =
+    `Showing <b>${rows.length}</b> of <b>${JOBS.length}</b> notifications · <b>${nf(vac)}</b> vacancies in view`;
+
+  // keep toggle chips lit
+  [["t7","t7wrap"],["tnew","tnewwrap"],["text","textwrap"],["tclosed","tclosedwrap"]]
+    .forEach(([id,wrap]) => document.getElementById(wrap).classList.toggle("on", document.getElementById(id).checked));
+}
+
+/* ---------- events ---------- */
+["q","cat","loc","qual","status","sort"].forEach(id =>
+  document.getElementById(id).addEventListener("input", apply));
+["t7","tnew","text","tclosed"].forEach(id =>
+  document.getElementById(id).addEventListener("change", apply));
+
+document.getElementById("list").addEventListener("click", e => {
+  const btn = e.target.closest(".sbtn");
+  if (!btn) return;
+  const id = btn.closest(".card").dataset.id;
+  const want = btn.dataset.st;
+  if (store[id] === want) delete store[id]; else store[id] = want;
+  saveStore(); statCards(); apply();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!Object.keys(store).length) return;
+  if (!confirm("Clear all your Saved / Applied / Skip marks?")) return;
+  store = {}; saveStore(); statCards(); apply();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT"){
+    e.preventDefault(); document.getElementById("q").focus();
+  }
+});
+
+statCards();
+apply();
+</script>
+</body>
+</html>

@@ -5,6 +5,8 @@ experience and location, and your own saved / applied / interview marks.
 
 - **App:** https://ravi2900.github.io/govt-job-tracker/
 - **Data:** [`jobs.json`](jobs.json) — rebuilt by the workflow, read by the page on load
+
+- **Standalone copy:** [`standalone.html`](standalone.html) — the single-file rebuild made on 26 Dec 2026. It carries its own embedded data and does not read `jobs.json`; use it when you want one file to send or open offline.
 - **Refresh:** `.github/workflows/refresh.yml` runs `refresh.py` every 15 minutes and commits
   `jobs.json` only when something changed. GitHub Pages serves the new file automatically.
 
